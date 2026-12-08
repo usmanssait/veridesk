@@ -27,13 +27,54 @@
     window.addEventListener("resize", resize);
 
     const trailPoints = [];
+    const sparks = [];
     let lastSample = null;
     const MAX_AGE_MS = 1150;
+
+    const spawnSparkBurst = (x, y, count) => {
+      const now = performance.now();
+      for (let i = 0; i < count; i += 1) {
+        const angle = -Math.PI * 0.15 - Math.random() * Math.PI * 0.7 + (Math.random() - 0.5) * 1.1;
+        const speed = 0.55 + Math.random() * 1.35;
+        sparks.push({
+          x: x + (Math.random() - 0.5) * 16,
+          y: y + (Math.random() - 0.5) * 16,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.25,
+          born: now,
+          lifeMs: 700 + Math.random() * 650,
+          size: 1.5 + Math.random() * 2.1,
+        });
+      }
+      if (sparks.length > 140) sparks.splice(0, sparks.length - 140);
+    };
 
     const pushSample = (x, y, strength = 1.0) => {
       trailPoints.push({ x, y, born: performance.now(), radius: 54, strength });
       if (trailPoints.length > 140) trailPoints.splice(0, trailPoints.length - 140);
+      if (Math.random() < 0.3) {
+        sparks.push({
+          x: x + (Math.random() - 0.5) * 18,
+          y: y + (Math.random() - 0.5) * 18,
+          vx: (Math.random() - 0.5) * 0.75,
+          vy: -0.4 - Math.random() * 0.95,
+          born: performance.now(),
+          lifeMs: 680 + Math.random() * 620,
+          size: 1.5 + Math.random() * 2.1,
+        });
+        if (sparks.length > 140) sparks.splice(0, sparks.length - 140);
+      }
     };
+
+    window.addEventListener(
+      "pointerdown",
+      (evt) => {
+        if (prefersReducedMotion) return;
+        pushSample(evt.clientX, evt.clientY, 1.35);
+        spawnSparkBurst(evt.clientX, evt.clientY, 10);
+      },
+      { passive: true }
+    );
 
     window.addEventListener(
       "pointermove",
@@ -106,7 +147,35 @@
         ctx.fill();
       }
 
-      if (!prefersReducedMotion || trailPoints.length > 0) requestAnimationFrame(drawFrame);
+      for (let i = sparks.length - 1; i >= 0; i -= 1) {
+        const sp = sparks[i];
+        const age = now - sp.born;
+        if (age >= sp.lifeMs) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vx *= 0.99;
+        sp.vy -= 0.008;
+        const life = 1 - age / sp.lifeMs;
+        const alpha = life * life * 0.9;
+
+        const halo = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, sp.size * 3.2);
+        halo.addColorStop(0, `rgba(249, 115, 22, ${(alpha * 0.48).toFixed(3)})`);
+        halo.addColorStop(1, "rgba(7, 7, 9, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(255, 226, 184, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (!prefersReducedMotion || trailPoints.length > 0 || sparks.length > 0) requestAnimationFrame(drawFrame);
     };
 
     requestAnimationFrame(drawFrame);
