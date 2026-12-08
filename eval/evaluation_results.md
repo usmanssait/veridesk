@@ -1,6 +1,6 @@
 # Evaluation Results — KJSIT Campus FAQ Agent
 
-- **Evaluated At:** 2026-12-08 16:18:17 UTC
+- **Evaluated At:** 2026-12-08 16:28:33 UTC
 - **Overall Pass Rate:** 44/45 (97.8%)
 - **Answerable Accuracy:** 31/32 (96.9%)
 - **Refusal Recall:** 13/13 (100.0%)
