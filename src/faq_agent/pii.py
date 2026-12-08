@@ -22,12 +22,23 @@ _INTL_PHONE_RE = re.compile(
     re.IGNORECASE,
 )
 _STUDENT_ID_RE = re.compile(
-    r"\b(?:PRN|Roll\s*(?:No\.?|Number)?|Seat\s*(?:No\.?|Number)?)\s*(?:is|:|#|-|\s)\s*(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{3,}\b",
+    r"\b(?:PRN|Roll\s*(?:No\.?|Number)?|Seat\s*(?:No\.?|Number)?)\s*(?:is|:|#|-|\s)\s*(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{1,}\b",
     re.IGNORECASE,
 )
 _NAME_INTRO_RE = re.compile(
-    r"\b(?:[Mm]y\s+name\s+is|[Ii]\s+am|[Ii]'m|[Tt]his\s+is)\s+([A-Z][a-z]{1,20}(?:\s+[A-Z][a-z]{1,20}){0,2})\b"
+    r"\b(?:[Mm]y\s+name\s+is|[Ii]\s+am|[Ii]'?m|[Tt]his\s+is)\s+([A-Za-z]{2,20}(?:\s+[A-Za-z]{2,20}){0,2})\b"
 )
+
+_NON_NAME_WORDS_LOWER = {
+    "a", "an", "the", "in", "at", "on", "for", "from", "of", "to", "with", "about",
+    "not", "very", "so", "just", "here", "there", "this", "that", "what", "where",
+    "when", "how", "who", "why", "can", "please", "pls", "tell", "need", "want",
+    "sick", "ill", "absent", "late", "free", "new", "sorry", "confused", "worried",
+    "asking", "looking", "trying", "unable", "facing", "having", "getting", "missing",
+    "going", "planning", "applying", "currently", "interested", "student", "sy", "ty",
+    "ly", "roll", "prn", "contact", "email", "phone", "call", "my", "our", "your",
+    "urgent", "important", "fine", "good", "bad", "fever", "medical",
+}
 
 _NON_NAME_WORDS = {
     "AI",
@@ -112,11 +123,15 @@ def redact_pii(text: str) -> PIIRedactionResult:
     def _replace_name(match: re.Match[str]) -> str:
         candidate = match.group(1)
         parts = candidate.split()
-        if any(part in _NON_NAME_WORDS for part in parts):
-            return match.group(0)
-        redactions.append(("name", _mask_preview(candidate)))
         full = match.group(0)
-        if full.lower().startswith("my name is"):
+        is_my_name = full.lower().startswith("my name is")
+        is_title_case = all(re.fullmatch(r"[A-Z][a-z]+", part) for part in parts)
+        if any(part in _NON_NAME_WORDS or part.lower() in _NON_NAME_WORDS_LOWER for part in parts):
+            return full
+        if not is_my_name and not is_title_case and len(parts) < 2:
+            return full
+        redactions.append(("name", _mask_preview(candidate)))
+        if is_my_name:
             return "[REDACTED_NAME]"
         prefix_end = match.start(1) - match.start(0)
         return f"{full[:prefix_end]}[REDACTED_NAME]"

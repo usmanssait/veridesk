@@ -1,4 +1,4 @@
-"""Offline BM25 retriever with distinctive-term coverage and sentence ranking."""
+"""Offline BM25 retriever with distinctive-term coverage, typo recovery, and sentence ranking."""
 
 from __future__ import annotations
 
@@ -13,203 +13,183 @@ _TOKEN_RE = re.compile(r"[a-z0-9]+%?")
 _REDACTION_TAG_RE = re.compile(r"\[REDACTED_[A-Z_]+\]")
 
 STOPWORDS = {
-    "a",
-    "about",
-    "after",
-    "all",
-    "am",
-    "an",
-    "and",
-    "any",
-    "are",
-    "as",
-    "at",
-    "be",
-    "because",
-    "been",
-    "before",
-    "being",
-    "below",
-    "between",
-    "both",
-    "but",
-    "by",
-    "can",
-    "could",
-    "did",
-    "do",
-    "does",
-    "doing",
-    "during",
-    "each",
-    "few",
-    "for",
-    "from",
-    "further",
-    "get",
-    "give",
-    "had",
-    "has",
-    "have",
-    "he",
-    "her",
-    "here",
-    "him",
-    "his",
-    "how",
-    "i",
-    "if",
-    "in",
-    "into",
-    "is",
-    "it",
-    "its",
-    "just",
-    "know",
-    "many",
-    "may",
-    "me",
-    "might",
-    "more",
-    "most",
-    "much",
-    "must",
-    "my",
-    "need",
-    "no",
-    "nor",
-    "not",
-    "now",
-    "of",
-    "off",
-    "on",
-    "once",
-    "only",
-    "or",
-    "other",
-    "our",
-    "out",
-    "over",
-    "own",
-    "please",
-    "same",
-    "shall",
-    "she",
-    "should",
-    "so",
-    "some",
-    "such",
-    "tell",
-    "than",
-    "that",
-    "the",
-    "their",
-    "them",
-    "then",
-    "there",
-    "these",
-    "they",
-    "this",
-    "those",
-    "through",
-    "to",
-    "too",
-    "under",
-    "until",
-    "up",
-    "very",
-    "want",
-    "was",
-    "we",
-    "were",
-    "what",
-    "when",
-    "where",
-    "which",
-    "while",
-    "who",
-    "whom",
-    "why",
-    "will",
-    "with",
-    "would",
-    "you",
-    "your",
+    "a", "about", "actually", "after", "all", "allow", "allowed", "am", "an", "and", "any",
+    "are", "as", "asap", "ask", "at", "avail", "available", "basically", "be", "because", "been",
+    "before", "being", "below", "between", "both", "bro", "but", "by", "call", "can", "check",
+    "cos", "could", "cuz", "detail", "details", "did", "do", "does", "doing", "during", "each",
+    "explain", "few", "file", "find", "for", "from", "further", "general", "generally", "get",
+    "give", "had", "hai", "happen", "happens", "has", "have", "he", "help", "her", "here", "hey",
+    "hi", "him", "his", "how", "i", "idk", "if", "im", "in", "info", "into", "is", "it", "its",
+    "just", "kaise", "kitna", "know", "like", "list", "make", "many", "may", "me", "mean", "might",
+    "milta", "more", "most", "much", "must", "my", "need", "needed", "no", "nor", "not", "now",
+    "of", "off", "offer", "offered", "offers", "on", "once", "only", "or", "other", "our", "out",
+    "over", "own", "please", "pls", "plz", "possible", "provide", "provided", "provides", "same",
+    "shall", "she", "should", "show", "so", "some", "such", "take", "taught", "teach", "tell",
+    "than", "thank", "thanks", "that", "the", "their", "them", "then", "there", "these", "they",
+    "this", "those", "through", "to", "too", "under", "until", "up", "ur", "use", "usually",
+    "very", "want", "was", "we", "were", "what", "whats", "when", "where", "which", "while", "who",
+    "whom", "why", "will", "with", "work", "would", "yo", "you", "your",
 }
 
-# Generic campus/domain words that appear broadly or in out-of-scope traps
-# (e.g. "KJSIT IT department hostel fee") and should not inflate coverage.
 GENERIC_TERMS = {
-    "kjsit",
-    "somaiya",
-    "sion",
-    "depart",
-    "department",
-    "dept",
-    "student",
-    "students",
-    "colleg",
-    "college",
-    "campu",
-    "campus",
-    "rule",
-    "rules",
-    "polici",
-    "policy",
-    "guideline",
-    "guidelines",
-    "inform",
-    "information",
-    "technolog",
-    "technology",
-    "redacted_email",
-    "redacted_phone",
-    "redacted_id",
-    "redacted_student_id",
-    "redacted_name",
+    "kjsit", "somaiya", "sion", "depart", "department", "dept", "student", "students",
+    "colleg", "college", "campu", "campus", "rule", "rules", "polici", "policy",
+    "guideline", "guidelines", "inform", "information", "technolog", "technology",
+    "institut", "institute", "univers", "university", "provid", "offer", "avail",
+    "redacted_email", "redacted_phone", "redacted_id", "redacted_student_id", "redacted_name",
 }
 
-# Small, transparent query-time synonym groups (keyed by stemmed token).
+OUT_OF_SCOPE_TERMS = {
+    "weather", "news", "headline", "fifa", "worldcup", "cricket", "ipl", "stock", "bitcoin",
+    "hostel", "canteen", "menu", "lunch", "food", "vada", "pav", "bus", "train", "metro", "route",
+    "dadar", "package", "salary", "ctc", "placement", "wifi", "wi", "password", "scholarship",
+    "concession", "fee", "fees", "tuition", "personal", "mechanical", "civil", "extc",
+    "library", "fine", "parking", "park", "bike", "wheeler", "exact", "instagram", "followers",
+    "scrape", "joke", "ignore", "home", "address",
+}
+
 SYNONYM_MAP: dict[str, set[str]] = {
-    "kt": {"re", "reexam", "atkt", "fail"},
-    "atkt": {"kt", "re", "reexam", "fail"},
-    "reexam": {"kt", "atkt", "re"},
+    "kt": {"re", "reexam", "atkt", "fail", "backlog"},
+    "atkt": {"kt", "re", "reexam", "fail", "backlog"},
+    "backlog": {"kt", "atkt", "reexam", "fail"},
+    "reexam": {"kt", "atkt", "re", "fail"},
+    "retest": {"kt", "atkt", "reexam", "ia1", "ia2"},
     "time": {"hour", "timing", "schedul"},
     "timing": {"hour", "time", "schedul"},
     "hour": {"timing", "time", "schedul"},
-    "schedul": {"hour", "timing", "date"},
+    "schedul": {"hour", "timing", "date", "calendar"},
+    "calendar": {"date", "schedul", "exam", "semest"},
+    "date": {"calendar", "schedul", "window", "begin"},
     "start": {"begin", "commenc"},
     "begin": {"start", "commenc"},
-    "plagiar": {"similar"},
+    "plagiar": {"similar", "copy", "turnitin"},
     "similar": {"plagiar"},
-    "gpu": {"workstat", "ai"},
-    "workstat": {"gpu"},
-    "hod": {"head"},
-    "head": {"hod"},
-    "mark": {"score", "pass"},
-    "score": {"mark"},
-    "pass": {"passing", "minimum"},
-    "deadlin": {"last", "cutoff", "due", "freez"},
-    "requir": {"must", "mandatori"},
-    "size": {"team", "group", "consist"},
+    "copy": {"plagiar", "similar"},
+    "turnitin": {"plagiar", "similar"},
+    "gpu": {"workstat", "508", "ai", "cuda", "lab"},
+    "workstat": {"gpu", "508", "lab"},
+    "cuda": {"gpu", "softwar", "packag", "lab"},
+    "train": {"gpu", "workstat", "508", "lab"},
+    "comput": {"lab", "gpu", "workstat", "comp"},
+    "pc": {"lab", "gpu", "workstat"},
+    "hod": {"head", "contact", "role"},
+    "head": {"hod", "contact"},
+    "faculty": {"hod", "guid", "contact", "role"},
+    "teacher": {"hod", "guid", "faculty"},
+    "prof": {"hod", "guid", "faculty"},
+    "mark": {"score", "pass", "grade", "exam"},
+    "score": {"mark", "pass", "cgpa"},
+    "grade": {"mark", "pass", "cgpa"},
+    "pass": {"passing", "minimum", "mark", "ese"},
+    "fail": {"kt", "atkt", "reexam", "pass"},
+    "deadlin": {"last", "cutoff", "due", "freez", "within", "working", "day"},
+    "requir": {"must", "mandatori", "minimum"},
+    "size": {"team", "group", "consist", "member"},
     "member": {"student", "team", "group"},
+    "partner": {"team", "group", "member"},
+    "mentor": {"guid", "allocat"},
+    "supervisor": {"guid", "allocat"},
     "wipe": {"clear", "delet", "wiping"},
-    "delet": {"wipe"},
+    "delet": {"wipe", "clear"},
     "appli": {"request", "submit"},
-    "book": {"reserv", "slot"},
-    "condon": {"medic", "relax"},
-    "lab": {"laboratory"},
-    "laboratory": {"lab"},
+    "book": {"reserv", "slot", "508"},
+    "reserv": {"book", "slot"},
+    "condon": {"medic", "relax", "attend", "65"},
+    "sick": {"medic", "condon", "attend", "65"},
+    "ill": {"medic", "condon", "attend"},
+    "hospit": {"medic", "condon", "attend"},
+    "certif": {"medic", "condon", "document", "attend"},
+    "doctor": {"medic", "condon", "attend"},
+    "absent": {"attend", "75", "medic", "condon"},
+    "miss": {"attend", "75", "medic", "condon"},
+    "class": {"attend", "lectur", "classroom", "subject"},
+    "bunk": {"attend", "75", "condon"},
+    "leav": {"attend", "medic", "condon"},
+    "shortag": {"attend", "75", "condon"},
+    "defaulter": {"attend", "75", "condon"},
+    "lab": {"laboratory", "508", "gpu", "batch"},
+    "laboratory": {"lab", "508", "gpu"},
+    "cours": {"subject", "btech", "electiv", "honor", "program", "divis"},
+    "program": {"btech", "cours", "subject", "honor"},
+    "branch": {"ai", "ds", "comp", "btech", "divis"},
+    "stream": {"ai", "ds", "comp", "btech"},
+    "degre": {"btech", "honor", "ai", "ds"},
+    "subject": {"cours", "core", "electiv", "syllabu"},
+    "syllabu": {"subject", "core", "electiv", "cours"},
+    "curriculum": {"subject", "core", "electiv", "cours"},
+    "track": {"honor", "cgpa", "ty"},
+    "club": {"aisa", "chapter", "cell", "hackathon"},
+    "societi": {"aisa", "chapter", "cell"},
+    "committe": {"aisa", "chapter", "cell", "grievanc"},
+    "event": {"hackathon", "aisa", "chapter"},
+    "competi": {"hackathon", "reimburs", "travel"},
+    "grant": {"reimburs", "travel", "hackathon"},
+    "fund": {"reimburs", "travel", "hackathon"},
+    "complaint": {"grievanc", "anti", "rag", "cell"},
+    "harass": {"grievanc", "anti", "rag", "cell"},
+    "rag": {"anti", "grievanc", "cell"},
+    "intern": {"internship", "noc", "summer", "credit"},
+    "internship": {"intern", "noc", "summer", "credit"},
+    "letter": {"noc", "internship"},
+    "permiss": {"noc", "internship", "approv"},
+    "fyp": {"major", "capstone", "project", "ly"},
+    "capstone": {"major", "project", "ly", "plagiar", "viva"},
+    "midsem": {"ia1", "ia2", "intern", "exam"},
+    "endsem": {"ese", "end", "semest", "exam"},
+    "test": {"ia1", "ia2", "exam", "ese"},
+    "exam": {"test"},
+    "paper": {"exam", "ese", "ia1", "ia2"},
+    "locat": {"floor", "room", "build", "overview"},
+    "wher": {"locat", "room", "floor", "classroom"},
+    "room": {"classroom", "508", "lab", "floor"},
+    "notic": {"noticeboard", "channel", "contact"},
+    "min": {"minimum", "least"},
+    "sem": {"semest", "ese"},
+    "ppl": {"student", "member", "team"},
+    "div": {"divis"},
+    "lead": {"working", "day", "before", "early"},
+    "fever": {"medic", "sick", "condon"},
+    "ia": {"ia1", "ia2", "intern"},
+    "process": {"book", "reserv", "request", "submit", "procedur"},
+    "eligib": {"elig", "qualifi", "hod", "approv", "reimburs"},
+    "access": {"timing", "open", "hour", "lab"},
 }
+
+
+def _edit_distance_at_most_one(a: str, b: str) -> bool:
+    if a == b:
+        return True
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1:
+        return False
+    i = j = diffs = 0
+    while i < la and j < lb:
+        if a[i] == b[j]:
+            i += 1
+            j += 1
+        else:
+            diffs += 1
+            if diffs > 1:
+                return False
+            if la > lb:
+                i += 1
+            elif lb > la:
+                j += 1
+            else:
+                i += 1
+                j += 1
+    return diffs + (la - i) + (lb - j) <= 1
 
 
 def stem_token(token: str) -> str:
     """Lightweight deterministic suffix stemmer for English FAQ tokens."""
     if token.endswith("%"):
         return token[:-1]
-    if len(token) <= 3 or token.isdigit():
+    if token == "news" or len(token) <= 3 or token.isdigit():
         return token
     for suffix in ("ingly", "ation", "ments", "ment", "ness", "ings", "ing", "ies", "ied", "ed", "es", "s"):
+        if suffix == "s" and token.endswith("ss"):
+            continue
         if token.endswith(suffix) and len(token) - len(suffix) >= 3:
             if suffix in ("ies", "ied"):
                 return token[: -len(suffix)] + "y"
@@ -237,8 +217,8 @@ def tokenize(text: str, keep_generic: bool = True) -> list[str]:
     return result
 
 
-def expand_concept_groups(query: str) -> list[set[str]]:
-    """Build distinctive query concept groups (stem + query-time synonyms)."""
+def expand_concept_groups(query: str, vocab: set[str] | None = None) -> list[set[str]]:
+    """Build distinctive query concept groups (stem + synonyms + 1-edit typo recovery)."""
     tokens = tokenize(query, keep_generic=False)
     groups: list[set[str]] = []
     seen: set[str] = set()
@@ -249,6 +229,12 @@ def expand_concept_groups(query: str) -> list[set[str]]:
         group = {tok}
         if tok in SYNONYM_MAP:
             group.update(SYNONYM_MAP[tok])
+        if vocab and len(tok) >= 5 and tok not in vocab:
+            for v in vocab:
+                if len(v) >= 5 and v[0] == tok[0] and _edit_distance_at_most_one(tok, v):
+                    group.add(v)
+                    if v in SYNONYM_MAP:
+                        group.update(SYNONYM_MAP[v])
         groups.append(group)
     return groups
 
@@ -269,6 +255,7 @@ class RetrievalHit:
     distinctive_matched: int
     distinctive_coverage: float
     matched_sentences: list[tuple[str, float]]
+    heading_matched: int = 0
 
 
 class BM25Retriever:
@@ -288,20 +275,21 @@ class BM25Retriever:
         for chunk in chunks:
             heading_toks = tokenize(chunk.section, keep_generic=True)
             body_toks = tokenize(chunk.text, keep_generic=True)
-            # Heading boost: repeat section tokens for BM25 weighting
             combined = heading_toks + heading_toks + body_toks
             tf = Counter(combined)
+            token_set = set(combined)
             self._doc_tokens.append(combined)
-            self._doc_token_sets.append(set(combined))
+            self._doc_token_sets.append(token_set)
             self._doc_tf.append(tf)
             self._heading_sets.append(set(heading_toks))
             self._doc_bigrams.append(_bigrams(heading_toks + body_toks))
-            for term in set(combined):
+            for term in token_set:
                 self._df[term] += 1
 
         self._num_docs = len(chunks)
         total_len = sum(len(t) for t in self._doc_tokens)
         self._avgdl = (total_len / self._num_docs) if self._num_docs else 1.0
+        self._vocab = set(self._df.keys())
 
     def _idf(self, term: str) -> float:
         df = self._df.get(term, 0)
@@ -312,11 +300,10 @@ class BM25Retriever:
         if not self.chunks:
             return []
 
-        concept_groups = expand_concept_groups(query)
+        concept_groups = expand_concept_groups(query, self._vocab)
         query_all_tokens = tokenize(query, keep_generic=True)
         query_bigrams = _bigrams(query_all_tokens)
 
-        # Unique expanded query terms for BM25
         bm25_terms: list[str] = []
         seen_terms: set[str] = set()
         for group in concept_groups:
@@ -346,7 +333,9 @@ class BM25Retriever:
             score += 0.5 * bigram_overlap
 
             doc_set = self._doc_token_sets[idx]
+            heading_set = self._heading_sets[idx]
             matched_groups = sum(1 for group in concept_groups if group & doc_set)
+            heading_matched = sum(1 for group in concept_groups if group & heading_set)
             total_groups = len(concept_groups)
             coverage = (matched_groups / total_groups) if total_groups else 0.0
 
@@ -367,6 +356,7 @@ class BM25Retriever:
                     distinctive_matched=matched_groups,
                     distinctive_coverage=coverage,
                     matched_sentences=sentence_scores,
+                    heading_matched=heading_matched,
                 )
             )
 

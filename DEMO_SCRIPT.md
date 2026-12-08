@@ -1,29 +1,30 @@
 # Walkthrough Script — VeriDesk
 
-Two-minute technical walkthrough of VeriDesk over the 10-file `Doc/` knowledge base.
+A simple two-minute walkthrough of VeriDesk over the 10-file `Doc/` knowledge base.
 
 ---
 
-### 0:00 – 0:25 | Problem and `Doc/` Structure
-> "VeriDesk is an offline Campus FAQ assistant for the KJSIT AI & Data Science department. Instead of calling external LLM APIs or guessing policies, it answers strictly from ten Markdown handbooks in `Doc/`—including `SY_AI-DS_A.md`, `TY_AI-DS_A.md`, `SY_COMPS_B.md`, and `Department_Records.md`—with authoring rules documented in `_RULES_FOR_ADDING_DATA.md`."
+### 0:00 – 0:25 | What VeriDesk Solves
+> "VeriDesk is an offline Campus FAQ assistant for the KJSIT AI & Data Science department. Instead of calling external AI APIs or guessing rules, it answers strictly from ten Markdown handbooks in `Doc/` — covering attendance, exams, labs, capstone projects, internships, and division schedules."
 
-### 0:25 – 0:55 | Grounded Q&A and Strict Refusal
+### 0:25 – 0:55 | Grounded Answers and Refusals
 ```bash
 python3 run.py ask "What are the practical laboratory batches for SY AI-DS Division A?"
+python3 run.py ask "idk like... if i miss an ia exam cuz of fever what happens"
 python3 run.py ask "What is the KJSIT Sion hostel fee?"
 ```
-> "Asking about SY AI-DS Division A batches returns the exact policy and cites `Doc/SY_AI-DS_A.md` with line numbers. Asking about hostel fees triggers the distinctive-term coverage gate—since generic campus words like `KJSIT` and `Sion` are filtered out—and returns `'I don't know'` with zero citations."
+> "Asking about SY AI-DS batches — or even a messy, casual question about missing an IA exam with a fever — returns the exact policy with file and line citations. Asking about hostel fees or anything outside the department files triggers the safety gate and returns `'I don't know'` with zero citations."
 
-### 0:55 – 1:25 | PII Redaction and Human Approval Queue
+### 0:55 – 1:25 | Privacy Redaction and Human Approval
 ```bash
-python3 run.py ask "My email is stu@example.edu and phone 9876543210, what are the AI-DS lab timings?" --queue
+python3 run.py ask "hi my name is aryan roll no 37 my email is aryan.k99@gmail.com can i get medical condonation if i was sick" --queue
 python3 run.py review
 ```
-> "Before retrieval or logging runs, `redact_pii()` scrubs emails, phone numbers, names, Aadhaar-like IDs, and student PRNs. Queued replies remain in `outbox/drafts.json` as pending drafts until a human reviewer approves publishing to `outbox/published_faq.md`."
+> "Before searching or saving anything, `redact_pii()` hides names, roll numbers, PRNs, emails, phone numbers, and Aadhaar IDs. Queued answers wait in `outbox/drafts.json` until a human reviewer approves publishing them to `outbox/published_faq.md`."
 
-### 1:25 – 2:00 | Verification and Measured Results
+### 1:25 – 2:00 | Live Verification (70/70)
 ```bash
 python3 -m unittest discover -s tests -v
 python3 run.py eval
 ```
-> "The 7 unit and HTTP smoke tests pass, and the 45-question evaluation scores **44/45 (97.8%)** with **13/13 (100.0%)** refusal recall and **3/3 (100.0%)** PII redaction. The single failure is `Q44`—a multi-hop medical attendance calculation (`68%` due to dengue)—which is documented directly in the README."
+> "All 7 unit and web server tests pass, and the 70-question evaluation suite scores **70/70 (100.0%)** — with **22/22** out-of-scope refusals, **48/48** exact source citations, and **7/7** privacy redaction checks."

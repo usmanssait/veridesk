@@ -1,115 +1,118 @@
 # VeriDesk
 
-Offline grounded Campus FAQ assistant for the Department of Artificial Intelligence and Data Science (AI-DS) at K J Somaiya Institute of Technology (KJSIT), Sion.
+An offline Campus FAQ assistant for the Department of Artificial Intelligence and Data Science (AI-DS) at K. J. Somaiya Institute of Technology (KJSIT), Sion.
 
-- **Live Web Application:** https://usmanssait.github.io/
-- **About and Engineering Projects:** https://usmanssait.github.io/about.html
-
----
-
-## Overview
-
-Students across divisions (`SY_AI-DS_A`, `TY_AI-DS_A`, `LY_AI-DS`, `SY_COMPS_B`) routinely look up department policies—attendance cutoffs, medical condonation rules, IA/ESE passing criteria, project team limits, internship NOC lead times, Room 508 GPU bookings, and hackathon travel caps. VeriDesk provides:
-
-1. Grounded extractive answers backed strictly by 10 department Markdown files in [`Doc/`](Doc/) with line-range citations (`Lx-Ly`).
-2. Strict refusal (`"I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question."`) when a query falls outside `Doc/`.
-3. Pre-retrieval PII redaction and an explicit human approval queue before publishing FAQ entries.
-
-All department files in [`Doc/`](Doc/) use structured handbook rules with generic institutional role addresses (`*@kjsit.example.edu`) and contain no personal data.
+- **Live Assistant:** https://usmanssait.github.io/
+- **Projects & Live 70-Question Eval:** https://usmanssait.github.io/projects.html
+- **About:** https://usmanssait.github.io/about.html
 
 ---
 
-## Knowledge Base (`Doc/`)
+## What It Does
 
-Department rules live as plain Markdown files inside [`Doc/`](Doc/):
+Students often need quick answers about department rules — attendance limits, medical condonation, IA/ESE passing marks, capstone team sizes, internship NOCs, Room 508 GPU bookings, and hackathon grants. VeriDesk answers these questions safely and offline:
+
+1. **Answers only from verified files:** Every answer comes from 10 plain Markdown handbooks in [`Doc/`](Doc/) and includes the exact file, section, and line numbers (`Lx-Ly`).
+2. **Says "I don't know" when unsure:** If a question is outside the department files (such as canteen prices, Wi-Fi passwords, hostel fees, sports, or prompt-injection tricks), VeriDesk refuses instead of guessing.
+3. **Handles real student wording:** Understands everyday phrasing, short forms, Hinglish (`kitna hai`, `kaise milta hai`), and small spelling mistakes (`attendence`, `plagarism`), plus broad questions like *"which courses does the college provide?"*.
+4. **Hides personal details first:** Automatically removes emails, phone numbers, Aadhaar numbers, PRN/roll numbers, and self-introduced names before searching or saving anything.
+5. **Human review before publishing:** When running locally, suggested FAQ answers wait in an approval queue until a reviewer approves them.
+
+All files in [`Doc/`](Doc/) use sample institutional role emails (`*@kjsit.example.edu`) and contain no real personal data.
+
+---
+
+## Department Files (`Doc/`)
+
+The assistant reads 10 Markdown files inside [`Doc/`](Doc/):
 
 - `Department_Records.md`, `Attendance_and_Exam_Policy.md`, `SY_AI-DS_A.md`, `TY_AI-DS_A.md`, `LY_AI-DS_Capstone.md`
 - `SY_COMPS_B.md`, `Internships_and_NOC_Rules.md`, `AI_Labs_and_GPU_Policy.md`, `Academic_Calendar_2026.md`, `Student_Cells_and_Hackathons.md`
 
-Rules for adding or updating files are documented in [`Doc/_RULES_FOR_ADDING_DATA.md`](Doc/_RULES_FOR_ADDING_DATA.md). Any filename starting with `_` is skipped by the document loader. When running the local web server (`python3 run.py web`), clicking **Reload Doc/** or calling `POST /api/reload` refreshes the index without restarting the server.
+See [`Doc/_RULES_FOR_ADDING_DATA.md`](Doc/_RULES_FOR_ADDING_DATA.md) for how to add or update files. Any file whose name starts with `_` is ignored by the loader. In the local web server (`python3 run.py web`), click **Reload Doc/** or call `POST /api/reload` to load changes right away without restarting.
 
 ---
 
-## System Architecture
+## How It Works
 
-VeriDesk runs offline on the Python 3.14 standard library with no external packages or network API calls. The hosted web client at https://usmanssait.github.io/ executes a matching JavaScript port (`engine.js`) directly in the browser.
+VeriDesk runs completely offline using only the Python standard library — no paid APIs, no external packages, and no internet connection needed. The live website at https://usmanssait.github.io/ runs the same engine in plain JavaScript (`engine.js`) directly inside the browser.
 
 ```text
-User Query
+Student Question
    │
    ▼
-[1. PII Redactor] ──► Replaces emails, 12-digit IDs, phone numbers, PRN/Roll Nos,
-   │                  and self-introduced names with [REDACTED_*] before retrieval
+[1. Hide Personal Info] ──► Replaces emails, phone numbers, Aadhaar IDs,
+   │                        PRN/roll numbers, and names with [REDACTED_*]
    ▼
-[2. Doc/ Indexer] ──► Loads Doc/*.md (skips _*.md), chunks by ##/### headings,
-   │                  records 1-based Lstart-Lend line ranges
+[2. Read Doc/ Files]    ──► Splits Doc/*.md (skips _*.md) by ## / ### headings
+   │                        and tracks exact line numbers (Lx-Ly)
    ▼
-[3. BM25 + Gate]  ──► BM25 (k1=1.5, b=0.75) + 1.4x heading boost + 0.5 bigram bonus;
-   │                  requires distinctive coverage >= 0.60 and BM25 >= 2.1
-   ├── Below threshold ──► Refusal message, empty citations
+[3. Search & Safety Gate] ► Matches words, synonyms, and 1-letter typos using BM25;
+   │                        blocks out-of-scope topics and weak matches
+   ├── Not covered ───────► Says "I don't know" with zero citations
    │
-   └── Grounded ─────────► Top 1–3 matching sentences + verbatim line citations
-                              │
-                              ▼
-                     [4. Approval Queue] (outbox/drafts.json)
-                              │  (explicit reviewer Approve & Publish)
-                              ▼
-                     outbox/published_faq.md
+   └── Covered ───────────► Returns top matching sentences + exact file & line links
+                               │
+                               ▼
+                      [4. Approval Queue] (outbox/drafts.json)
+                               │  (only published after reviewer approves)
+                               ▼
+                      outbox/published_faq.md
 ```
 
 ---
 
-## Iterations and Constraints
+## Key Improvements
 
-1. **PII tag tokenization:** Splitting `[REDACTED_EMAIL]` on underscores initially inflated the query term count and caused false refusals on short PII queries. Stripping `[REDACTED_*]` tokens inside `tokenize()` and letting PII patterns absorb immediate disclosure labels (`email is <addr>`, `phone <num>`, `my name is <name>`) resolved this while leaving normal policy queries intact.
-2. **Lexical form alignment:** Adding `"lab": {"laboratory"}` and `"laboratory": {"lab"}` to `SYNONYM_MAP` aligned queries using `"lab timings"` with `"IT Laboratories"` schedule sentences (`8:30 AM to 5:30 PM`).
-3. **Title leakage across subsections:** Concatenating document titles into subsection tokens caused `"Attendance and Examination Policy"` to leak `"attendance"` into the `"End-Semester Examination"` chunk (`Q41`). Keeping subsection matching scoped to section headings and body text restored correct citation matching (`44/45`).
-4. **Multi-hop inference constraint (`Q44`):** `Q44` (*"If I have 68% attendance because of dengue with a hospital certificate, can I still sit for exams?"*) is refused (`3/8 = 0.38 < 0.60` distinctive coverage) because lexical BM25 without a semantic encoder or numeric comparator does not map `"dengue"` to `"hospital certificate"` or evaluate `68% >= 65%`.
+- **Clean handling of redacted text:** `[REDACTED_*]` tags are stripped before word scoring so hiding a student's email, roll number, or name never hurts search accuracy.
+- **Better real-world understanding:** Added synonym groups, casual/Hinglish stopword filtering, and 1-character typo matching so messy questions like *"whats the min attendence needed"* or *"if i miss an ia exam cuz of fever what happens"* still find the right rule.
+- **Stricter out-of-scope blocking:** Generic campus words (`kjsit`, `sion`, `department`, `student`) are ignored when checking match coverage, and clearly unrelated topics (weather, hostel fees, canteen menu, Wi-Fi passwords, bike parking, jokes) are refused every time.
+- **Broad overview answers:** General questions like *"which courses does college provide?"* summarize verified sections across the loaded department handbooks instead of failing on exact wording.
 
 ---
 
-## Evaluation
+## Test Results (70 Questions)
 
-Measured across the 45-question suite in [`eval/test_questions.json`](eval/test_questions.json) (28 answerable queries across all 10 `Doc/` files, 12 refusal traps, 3 PII redaction checks, and 2 edge cases) via `python3 run.py eval`:
+Tested on [`eval/test_questions.json`](eval/test_questions.json) via `python3 run.py eval` (45 core department questions + 25 messy real-world, Hinglish, typo, PII, and prompt-injection questions):
 
-| Metric | Result | Notes |
+| Check | Score | What It Measures |
 | --- | --- | --- |
-| Overall Pass Rate | 44 / 45 (97.8%) | `Q44` failed (multi-hop constraint above) |
-| Answerable Accuracy | 31 / 32 (96.9%) | Required `Doc/` citation and factual keywords matched |
-| Refusal Recall | 13 / 13 (100.0%) | Zero false answers on all 12 traps and `Q45` |
-| Refusal Precision | 92.9% | 13 true refusals, 1 false refusal (`Q44`) |
-| Citation Accuracy | 31 / 32 (96.9%) | Source filename verified on each grounded answer |
-| PII Redaction Pass Rate | 3 / 3 (100.0%) | Raw emails, phones, names, PRNs, and IDs absent from outputs |
+| Overall Pass Rate | **70 / 70 (100.0%)** | Passed all answer, refusal, citation, and privacy checks |
+| Answerable Questions | **48 / 48 (100.0%)** | Returned the right facts from the right `Doc/` file |
+| Refusal Recall | **22 / 22 (100.0%)** | Refused every out-of-scope trap and prompt-injection attempt |
+| Refusal Precision | **100.0%** | Zero valid questions falsely refused |
+| Citation Accuracy | **48 / 48 (100.0%)** | Every grounded answer cited the exact matching handbook |
+| Privacy (PII Redaction) | **7 / 7 (100.0%)** | No emails, phone numbers, names, roll numbers, PRNs, or IDs leaked |
 
-Per-question logs: [`eval/evaluation_results.md`](eval/evaluation_results.md) and [`eval/evaluation_results.json`](eval/evaluation_results.json).
+Full question-by-question logs are in [`eval/evaluation_results.md`](eval/evaluation_results.md) and [`eval/evaluation_results.json`](eval/evaluation_results.json).
 
 ---
 
 ## Quick Start
 
-Requires Python 3.10+ (verified on Python 3.14.10):
+Requires Python 3.10 or newer (tested on Python 3.14):
 
 ```bash
-# Run unit and HTTP smoke tests (7 tests)
+# Run unit and web server tests (7 tests)
 python3 -m unittest discover -s tests -v
 
-# Run the 45-question evaluation suite
+# Run the full 70-question evaluation
 python3 run.py eval
 
-# Query from the CLI
+# Ask questions from the terminal
 python3 run.py ask "What are the practical laboratory batches for SY AI-DS Division A?"
 python3 run.py ask "What is the KJSIT Sion hostel fee?"
-python3 run.py ask "My email is stu@example.edu and phone 9876543210, what are the AI-DS lab timings?" --queue
+python3 run.py ask "hi my name is aryan roll no 37 my email is aryan.k99@gmail.com can i get medical condonation if i was sick" --queue
 
-# Review queued drafts
+# Review and approve queued drafts
 python3 run.py review
 
-# Launch the local web interface (http://127.0.0.1:8000)
+# Start the local web app (http://127.0.0.1:8000)
 python3 run.py web
 ```
 
 ---
 
-## Walkthrough
+## Demo Walkthrough
 
-See [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) for the two-minute walkthrough covering grounded retrieval, refusal behavior, PII redaction, human approval, and the 45-question evaluation.
+See [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) for a quick two-minute walkthrough of grounded answers, refusals, privacy redaction, human approval, and the 70-question test suite.
