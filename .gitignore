@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+outbox/drafts.json
+outbox/published_faq.md
+.DS_Store

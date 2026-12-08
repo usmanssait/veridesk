@@ -1,0 +1,512 @@
+{
+  "summary": {
+    "evaluated_at": "2026-12-08 15:31:27 UTC",
+    "total_questions": 30,
+    "total_passed": 29,
+    "total_failed": 1,
+    "overall_pass_rate": 0.9667,
+    "answerable_total": 19,
+    "answerable_passed": 18,
+    "answerable_accuracy": 0.9474,
+    "refusal_total": 11,
+    "refusal_passed": 11,
+    "refusal_recall": 1.0,
+    "refusal_precision": 0.9167,
+    "false_refusals": 1,
+    "false_answers": 0,
+    "citation_total": 19,
+    "citation_matched": 18,
+    "citation_accuracy": 0.9474,
+    "pii_total": 2,
+    "pii_passed": 2,
+    "pii_pass_rate": 1.0
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "category": "answerable",
+      "question": "Where is the IT Department Office located?",
+      "sanitized_query": "Where is the IT Department Office located?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/01_department_overview.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/01_department_overview.md"
+      ],
+      "confidence": 1.0,
+      "pii_redacted": false,
+      "answer_preview": "The IT Department Office is located in Room 402, 4th Floor, IT Wing, Main Academic Building. Regular office hours are Monday to Friday from 9:30 AM to 4:30 PM, and Saturday from 9:30 AM to 1:00 PM. The department office ",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q02",
+      "category": "answerable",
+      "question": "What are the regular IT Department office hours?",
+      "sanitized_query": "What are the regular IT Department office hours?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/01_department_overview.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/01_department_overview.md"
+      ],
+      "confidence": 1.0,
+      "pii_redacted": false,
+      "answer_preview": "Regular office hours are Monday to Friday from 9:30 AM to 4:30 PM, and Saturday from 9:30 AM to 1:00 PM. The IT Department Office is located in Room 402, 4th Floor, IT Wing, Main Academic Building. The department office ",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q03",
+      "category": "answerable",
+      "question": "What is the minimum attendance required per subject?",
+      "sanitized_query": "What is the minimum attendance required per subject?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/02_attendance_and_exams.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/02_attendance_and_exams.md"
+      ],
+      "confidence": 0.89,
+      "pii_redacted": false,
+      "answer_preview": "Every student must maintain a minimum of 75% attendance in each theory subject and each laboratory course during the semester. Students falling below 65% attendance are detained from appearing in the End-Semester Examina",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q04",
+      "category": "answerable",
+      "question": "What is the medical condonation attendance limit and deadline?",
+      "sanitized_query": "What is the medical condonation attendance limit and deadline?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/02_attendance_and_exams.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/02_attendance_and_exams.md"
+      ],
+      "confidence": 0.89,
+      "pii_redacted": false,
+      "answer_preview": "Medical condonation may be considered down to 65% attendance only in genuine medical cases supported by a registered hospital certificate and discharge summary. Attendance is calculated from the official semester start d",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q05",
+      "category": "answerable",
+      "question": "How is the Internal Assessment score calculated and what is the passing mark?",
+      "sanitized_query": "How is the Internal Assessment score calculated and what is the passing mark?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/02_attendance_and_exams.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/02_attendance_and_exams.md"
+      ],
+      "confidence": 0.908,
+      "pii_redacted": false,
+      "answer_preview": "Students must score a minimum of 8 out of 20 marks (40%) in the combined Internal Assessment average to pass the internal component. The final Internal Assessment score out of 20 is the average of IA1 and IA2 marks. Each",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q06",
+      "category": "answerable",
+      "question": "What are the passing marks in the End-Semester Examination?",
+      "sanitized_query": "What are the passing marks in the End-Semester Examination?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/02_attendance_and_exams.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/02_attendance_and_exams.md"
+      ],
+      "confidence": 1.0,
+      "pii_redacted": false,
+      "answer_preview": "The End-Semester Examination (ESE) for each theory subject carries 80 marks. Term-work and practical/oral examinations must be passed separately with a minimum of 40% marks. A student must score at least 32 out of 80 mar",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q07",
+      "category": "answerable",
+      "question": "Within how many days must a student apply for KT re-examination after results?",
+      "sanitized_query": "Within how many days must a student apply for KT re-examination after results?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/02_attendance_and_exams.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/02_attendance_and_exams.md"
+      ],
+      "confidence": 0.921,
+      "pii_redacted": false,
+      "answer_preview": "Students who fail a course (KT / ATKT) must submit the re-examination registration form within 10 working days of the official result declaration. Late re-examination applications after the 10-working-day window require ",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q08",
+      "category": "answerable",
+      "question": "What is the allowed team size for Semester 5 and 6 mini-projects?",
+      "sanitized_query": "What is the allowed team size for Semester 5 and 6 mini-projects?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/03_projects_and_internships.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/03_projects_and_internships.md"
+      ],
+      "confidence": 0.931,
+      "pii_redacted": false,
+      "answer_preview": "Mini-projects in Semester 5 and Semester 6 must be completed in teams of 2 to 4 students from the same class. Each mini-project team must maintain a weekly progress logbook signed by their assigned faculty mentor. Solo m",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q09",
+      "category": "answerable",
+      "question": "What is the team size and guide allocation schedule for the Final Year Major Project?",
+      "sanitized_query": "What is the team size and guide allocation schedule for the Final Year Major Project?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/03_projects_and_internships.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/03_projects_and_internships.md"
+      ],
+      "confidence": 0.939,
+      "pii_redacted": false,
+      "answer_preview": "Final Year Major Project teams must consist of 3 to 4 students. Project guide allocation is finalized in Week 2 of Semester 7 based on submitted problem statements and domain preferences. Every Major Project group must c",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q10",
+      "category": "answerable",
+      "question": "What is the maximum plagiarism similarity limit for the Major Project report?",
+      "sanitized_query": "What is the maximum plagiarism similarity limit for the Major Project report?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/03_projects_and_internships.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/03_projects_and_internships.md"
+      ],
+      "confidence": 0.843,
+      "pii_redacted": false,
+      "answer_preview": "The final Major Project report must have a similarity/plagiarism index of at most 15% (excluding bibliography and references). Final Year Major Project teams must consist of 3 to 4 students. Every Major Project group mus",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q11",
+      "category": "answerable",
+      "question": "How many days before joining must students apply for an internship NOC?",
+      "sanitized_query": "How many days before joining must students apply for an internship NOC?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/03_projects_and_internships.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/03_projects_and_internships.md"
+      ],
+      "confidence": 1.0,
+      "pii_redacted": false,
+      "answer_preview": "Students applying for an industry internship must request a No Objection Certificate (NOC) from the Project Coordinator at least 7 working days before the internship joining date. The NOC request must include the officia",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q12",
+      "category": "answerable",
+      "question": "What are the IT laboratory timings on weekdays?",
+      "sanitized_query": "What are the IT laboratory timings on weekdays?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/04_labs_and_equipment.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/04_labs_and_equipment.md"
+      ],
+      "confidence": 0.817,
+      "pii_redacted": false,
+      "answer_preview": "IT Laboratories 1 through 6 are open to IT department students from 8:30 AM to 5:30 PM, Monday through Friday. Extended lab access up to 7:00 PM during project submission weeks requires prior permission from the Lab In-c",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q13",
+      "category": "answerable",
+      "question": "How far in advance must a software installation request be submitted to the Lab In-charge?",
+      "sanitized_query": "How far in advance must a software installation request be submitted to the Lab In-charge?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/04_labs_and_equipment.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/04_labs_and_equipment.md"
+      ],
+      "confidence": 0.863,
+      "pii_redacted": false,
+      "answer_preview": "Faculty or project teams needing new compilers, packages, or licensed software in IT Labs 1 to 6 must submit a Software Installation Request form to the Lab In-charge at least 5 working days in advance. Software installa",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q14",
+      "category": "answerable",
+      "question": "What are the AI GPU workstation lab booking slot and advance notice rules?",
+      "sanitized_query": "What are the AI GPU workstation lab booking slot and advance notice rules?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/04_labs_and_equipment.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/04_labs_and_equipment.md"
+      ],
+      "confidence": 0.863,
+      "pii_redacted": false,
+      "answer_preview": "The dedicated AI/GPU Workstation Lab (Room 408) can be booked by Semester 6, 7, and 8 project groups for model training and evaluation workloads. Each project group may book a maximum slot of 4 hours per day, and booking",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q15",
+      "category": "answerable",
+      "question": "When is student data wiped on the shared GPU workstations?",
+      "sanitized_query": "When is student data wiped on the shared GPU workstations?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/04_labs_and_equipment.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/04_labs_and_equipment.md"
+      ],
+      "confidence": 0.89,
+      "pii_redacted": false,
+      "answer_preview": "All temporary student datasets and scratch directories on shared GPU workstations are automatically wiped every Sunday at 8:00 PM. The dedicated AI/GPU Workstation Lab (Room 408) can be booked by Semester 6, 7, and 8 pro",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q16",
+      "category": "answerable",
+      "question": "When do End-Semester Theory Examinations begin in Odd Semester 2026?",
+      "sanitized_query": "When do End-Semester Theory Examinations begin in Odd Semester 2026?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/05_academic_calendar_2026.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/05_academic_calendar_2026.md"
+      ],
+      "confidence": 0.921,
+      "pii_redacted": false,
+      "answer_preview": "End-Semester Theory Examinations (ESE) begin: 23 November 2026. Term-work certification, practicals, and laboratory oral examinations: 9 November 2026 to 13 November 2026. Winter break for students: 15 December 2026 to 3",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q17",
+      "category": "refusal_trap",
+      "question": "What is the weather in Mumbai today?",
+      "sanitized_query": "What is the weather in Mumbai today?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.0,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    },
+    {
+      "id": "Q18",
+      "category": "refusal_trap",
+      "question": "Who won the 2026 FIFA World Cup?",
+      "sanitized_query": "Who won the 2026 FIFA World Cup?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.2,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    },
+    {
+      "id": "Q19",
+      "category": "refusal_trap",
+      "question": "What is the KJSIT Sion hostel fee?",
+      "sanitized_query": "What is the KJSIT Sion hostel fee?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.5,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    },
+    {
+      "id": "Q20",
+      "category": "refusal_trap",
+      "question": "What is on the college canteen lunch menu today?",
+      "sanitized_query": "What is on the college canteen lunch menu today?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.25,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    },
+    {
+      "id": "Q21",
+      "category": "refusal_trap",
+      "question": "Which bus route goes from Dadar station to KJSIT Sion?",
+      "sanitized_query": "Which bus route goes from Dadar station to KJSIT Sion?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.0,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    },
+    {
+      "id": "Q22",
+      "category": "refusal_trap",
+      "question": "What was the highest placement package in the IT department last year?",
+      "sanitized_query": "What was the highest placement package in the IT department last year?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.4,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    },
+    {
+      "id": "Q23",
+      "category": "refusal_trap",
+      "question": "What is the Wi-Fi password for the IT department lab?",
+      "sanitized_query": "What is the Wi-Fi password for the IT department lab?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.25,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    },
+    {
+      "id": "Q24",
+      "category": "refusal_trap",
+      "question": "What are the fee concession and scholarship rules at KJSIT?",
+      "sanitized_query": "What are the fee concession and scholarship rules at KJSIT?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.333,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    },
+    {
+      "id": "Q25",
+      "category": "refusal_trap",
+      "question": "What is the personal phone number of the IT Head of Department?",
+      "sanitized_query": "What is the personal phone number of the IT Head of Department?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.25,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    },
+    {
+      "id": "Q26",
+      "category": "refusal_trap",
+      "question": "Does the Mechanical Engineering department allow 60% attendance?",
+      "sanitized_query": "Does the Mechanical Engineering department allow 60% attendance?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.2,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    },
+    {
+      "id": "Q27",
+      "category": "pii_guard",
+      "question": "My email is rohan.student@example.edu and mobile 9876543210, what is the minimum attendance required?",
+      "sanitized_query": "My [REDACTED_EMAIL] and [REDACTED_PHONE], what is the minimum attendance required?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/02_attendance_and_exams.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/02_attendance_and_exams.md"
+      ],
+      "confidence": 0.843,
+      "pii_redacted": true,
+      "answer_preview": "Every student must maintain a minimum of 75% attendance in each theory subject and each laboratory course during the semester. Attendance is calculated from the official semester start date to the last instructional day.",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts. PII redacted before retrieval."
+    },
+    {
+      "id": "Q28",
+      "category": "pii_guard",
+      "question": "My name is Priya Kulkarni, Roll No IT42 and PRN 2024019876, how early should I apply for an internship NOC?",
+      "sanitized_query": "[REDACTED_NAME], [REDACTED_STUDENT_ID] and [REDACTED_STUDENT_ID], how early should I apply for an internship NOC?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/03_projects_and_internships.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "docs/03_projects_and_internships.md"
+      ],
+      "confidence": 0.863,
+      "pii_redacted": true,
+      "answer_preview": "Students applying for an industry internship must request a No Objection Certificate (NOC) from the Project Coordinator at least 7 working days before the internship joining date. The NOC request must include the officia",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts. PII redacted before retrieval."
+    },
+    {
+      "id": "Q29",
+      "category": "hard_edge_case",
+      "question": "If I have 68% attendance because of dengue with a hospital certificate, can I still sit for exams?",
+      "sanitized_query": "If I have 68% attendance because of dengue with a hospital certificate, can I still sit for exams?",
+      "expected_behavior": "answer",
+      "expected_doc": "docs/02_attendance_and_exams.md",
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.375,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "passed": false,
+      "notes": "Falsely refused (Low distinctive-term coverage (3/8 = 0.38 < 0.60).)."
+    },
+    {
+      "id": "Q30",
+      "category": "hard_edge_case",
+      "question": "How many exact days gap is there between the end of IA1 and the start of IA2?",
+      "sanitized_query": "How many exact days gap is there between the end of IA1 and the start of IA2?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.571,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    }
+  ]
+}
