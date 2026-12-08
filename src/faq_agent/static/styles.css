@@ -30,23 +30,23 @@ body {
   overflow-x: hidden;
 }
 
-/* Interactive Triangular Grid + Cursor Glow (Adapted to Pastel Theme) */
+/* Interactive Triangular Grid + Cursor Glow (Prominent Full-Viewport Backdrop) */
 #glow {
   position: fixed;
   top: 40%;
   left: 50%;
-  width: 340px;
-  height: 340px;
+  width: 520px;
+  height: 520px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(116, 95, 245, 0.28) 0%,
-    rgba(216, 75, 160, 0.16) 42%,
-    rgba(255, 146, 112, 0.08) 68%,
-    rgba(255, 255, 255, 0) 76%
+    rgba(100, 87, 232, 0.42) 0%,
+    rgba(216, 75, 160, 0.28) 38%,
+    rgba(255, 146, 112, 0.16) 64%,
+    rgba(255, 255, 255, 0) 78%
   );
-  filter: blur(28px);
+  filter: blur(36px);
   pointer-events: none;
   z-index: 0;
   transition: top 0.08s ease-out, left 0.08s ease-out;
@@ -54,19 +54,17 @@ body {
 
 .triangle-container {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
-  height: 44vh;
+  height: 100vh;
   display: grid;
-  grid-template-columns: repeat(var(--columns, 16), 96px);
+  grid-template-columns: repeat(var(--columns, 18), 96px);
   justify-content: center;
   align-content: start;
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0.92;
 }
 
 .triangle-set {
@@ -84,13 +82,113 @@ body {
 
 .triangle-set::before {
   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(100, 87, 232, 0.06));
-  border: 1px solid rgba(100, 87, 232, 0.06);
+  background: linear-gradient(175deg, rgba(255, 255, 255, 0.62), rgba(100, 87, 232, 0.12));
+  box-shadow: inset 0 0 0 1px rgba(100, 87, 232, 0.12);
 }
 
 .triangle-set::after {
   clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
-  background: linear-gradient(180deg, rgba(255, 214, 198, 0.16), rgba(255, 255, 255, 0.32));
+  background: linear-gradient(185deg, rgba(255, 198, 174, 0.22), rgba(255, 255, 255, 0.36));
+}
+
+/* Compact Holographic 3D Tilt & Glare Card */
+.htg-wrap {
+  perspective: 900px;
+  display: block;
+  border-radius: 18px;
+  margin-bottom: 14px;
+}
+
+.htg-wrap:focus-visible {
+  outline: rgb(168, 85, 247) solid 2px;
+  outline-offset: 6px;
+}
+
+.htg-card {
+  position: relative;
+  width: 100%;
+  height: 124px;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 160% at var(--htg-mx, 70%) var(--htg-my, 20%), rgba(255, 255, 255, 0.2), transparent 55%),
+    conic-gradient(from 230deg at 40% 30%, #1c1440, #232e63, #14324d, #3a1c55, #1c1440);
+  transform: rotateX(var(--htg-ry, 0deg)) rotateY(var(--htg-rx, 0deg));
+  box-shadow: 0 16px 34px rgba(20, 16, 48, 0.28);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.htg-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg at var(--htg-mx, 70%) var(--htg-my, 25%),
+    rgba(98, 230, 255, 0.52),
+    rgba(255, 138, 225, 0.46),
+    rgba(255, 233, 92, 0.4),
+    rgba(177, 140, 255, 0.46),
+    rgba(125, 255, 196, 0.4),
+    rgba(98, 230, 255, 0.52)
+  );
+  mix-blend-mode: screen;
+  opacity: 0.62;
+  filter: blur(6px);
+}
+
+.htg-foil {
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    104deg,
+    rgba(255, 255, 255, 0.09) 0px,
+    rgba(255, 255, 255, 0.09) 1px,
+    transparent 1px,
+    transparent 3px,
+    rgba(255, 255, 255, 0.043) 3px,
+    rgba(255, 255, 255, 0.043) 4px,
+    transparent 4px,
+    transparent 7px
+  );
+  mix-blend-mode: color-dodge;
+  transform: translate(var(--htg-fx, 0px), var(--htg-fy, 0px));
+}
+
+.htg-content {
+  position: absolute;
+  inset: 0;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  transform: translateZ(24px);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.htg-badge {
+  align-self: flex-start;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgb(125, 255, 196);
+  border: 1px solid rgba(125, 255, 196, 0.45);
+  border-radius: 20px;
+  padding: 3px 9px;
+  margin-bottom: auto;
+}
+
+.htg-name {
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.htg-num {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .triangle-set--offset {

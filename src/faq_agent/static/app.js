@@ -15,10 +15,10 @@
   const instantiateGrid = () => {
     if (!container) return;
     container.innerHTML = "";
-    const width = document.body.clientWidth || window.innerWidth;
-    const height = (document.body.clientHeight || window.innerHeight) * 0.44;
-    const columns = Math.ceil(width / (triangleBase * 2)) + 1;
-    const rows = Math.ceil((height / triangleBase) * 1.733);
+    const width = window.innerWidth || document.body.clientWidth;
+    const height = window.innerHeight || document.body.clientHeight;
+    const columns = Math.ceil(width / (triangleBase * 2)) + 2;
+    const rows = Math.ceil((height / triangleBase) * 1.35) + 1;
     container.style.setProperty("--columns", String(columns));
 
     for (let y = 0; y < rows; y += 1) {
@@ -32,11 +32,35 @@
   instantiateGrid();
 
   if (glow) {
-    window.addEventListener("mousemove", (event) => {
+    window.addEventListener("pointermove", (event) => {
       glow.style.top = `${event.clientY}px`;
       glow.style.left = `${event.clientX}px`;
-    });
+    }, { passive: true });
   }
+
+  document.querySelectorAll(".htg-wrap").forEach((wrap) => {
+    const card = wrap.querySelector(".htg-card");
+    if (!card) return;
+    wrap.addEventListener("pointermove", (evt) => {
+      const r = card.getBoundingClientRect();
+      const px = Math.min(1, Math.max(0, (evt.clientX - r.left) / r.width));
+      const py = Math.min(1, Math.max(0, (evt.clientY - r.top) / r.height));
+      card.style.setProperty("--htg-rx", `${((px - 0.5) * 20).toFixed(2)}deg`);
+      card.style.setProperty("--htg-ry", `${((0.5 - py) * 20).toFixed(2)}deg`);
+      card.style.setProperty("--htg-mx", `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty("--htg-my", `${(py * 100).toFixed(1)}%`);
+      card.style.setProperty("--htg-fx", `${((px - 0.5) * -18).toFixed(1)}px`);
+      card.style.setProperty("--htg-fy", `${((py - 0.5) * -18).toFixed(1)}px`);
+    });
+    wrap.addEventListener("pointerleave", () => {
+      card.style.setProperty("--htg-rx", "0deg");
+      card.style.setProperty("--htg-ry", "0deg");
+      card.style.setProperty("--htg-mx", "70%");
+      card.style.setProperty("--htg-my", "20%");
+      card.style.setProperty("--htg-fx", "0px");
+      card.style.setProperty("--htg-fy", "0px");
+    });
+  });
 
   /* Application Views & Elements */
   const views = {
