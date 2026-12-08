@@ -16,9 +16,12 @@
   <div class="site-shell">
     <header class="top-nav">
       <div class="nav-brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 6l8 12L20 6" />
+        <span class="mascot-orb mascot-nav" aria-hidden="true">
+          <span class="mascot-dots"></span>
+          <span class="mascot-sheen"></span>
+          <svg class="mascot-eyes" viewBox="0 0 64 28" fill="none">
+            <path d="M12 22 L19 6 L26 20 L19 16 Z" fill="#FFFFFF" />
+            <path d="M38 20 L45 6 L52 22 L45 16 Z" fill="#FFFFFF" />
           </svg>
         </span>
         <span>VeriDesk <span style="color:var(--text-muted); font-weight:500; font-size:12.5px;">· Local Server</span></span>
@@ -33,7 +36,7 @@
       </p>
     </section>
 
-    <main class="app-window" aria-label="VeriDesk Local Application">
+    <main class="app-window liquid-glass" aria-label="VeriDesk Local Application">
       <form id="chat-form" class="window-search-bar">
         <span class="search-icon" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -136,7 +139,14 @@
             </div>
             <div id="chat-stream" class="chat-stream" aria-live="polite">
               <div class="assistant-row">
-                <div class="agent-dot" aria-hidden="true">V</div>
+                <span class="mascot-orb mascot-sm" aria-hidden="true">
+                  <span class="mascot-dots"></span>
+                  <span class="mascot-sheen"></span>
+                  <svg class="mascot-eyes" viewBox="0 0 64 28" fill="none">
+                    <path d="M12 22 L19 6 L26 20 L19 16 Z" fill="#FFFFFF" />
+                    <path d="M38 20 L45 6 L52 22 L45 16 Z" fill="#FFFFFF" />
+                  </svg>
+                </span>
                 <div class="assistant-content">
                   <div class="msg-meta">VeriDesk Assistant · Ready</div>
                   <div class="assistant-bubble">

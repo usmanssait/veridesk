@@ -33,11 +33,10 @@ html, body {
 }
 
 .hero-banner-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 520px;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
@@ -48,15 +47,64 @@ html, body {
 .banner-dot-matrix {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(7, 7, 9, 0.78) 1.25px, transparent 1.25px);
+  background-image: radial-gradient(rgba(7, 7, 9, 0.76) 1.25px, transparent 1.25px);
   background-size: 5px 5px;
 }
 
 .banner-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(7, 7, 9, 0.15) 0%, rgba(7, 7, 9, 0.05) 45%, rgba(7, 7, 9, 0.75) 84%, #070709 100%);
+  background: radial-gradient(ellipse 85% 75% at 50% 38%, rgba(7, 7, 9, 0) 35%, rgba(7, 7, 9, 0.58) 100%);
 }
+
+.mascot-orb {
+  position: relative;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.18) 18%, transparent 44%),
+    radial-gradient(circle at 28% 78%, rgba(255, 146, 60, 0.96) 0%, rgba(249, 115, 22, 0.58) 32%, transparent 64%),
+    radial-gradient(circle at 78% 36%, rgba(99, 102, 241, 0.9) 0%, rgba(124, 58, 237, 0.5) 38%, transparent 68%),
+    radial-gradient(circle at 50% 50%, #161529 0%, #0b0b14 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.65), 0 10px 26px rgba(249, 115, 22, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mascot-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(7, 7, 9, 0.42) 1px, transparent 1px);
+  background-size: 4px 4px;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.mascot-sheen {
+  position: absolute;
+  top: 10%;
+  left: 16%;
+  width: 36%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0));
+  transform: rotate(-26deg);
+  pointer-events: none;
+}
+
+.mascot-eyes {
+  position: relative;
+  width: 48%;
+  z-index: 2;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+  transform: translate(var(--eye-x, 0px), var(--eye-y, 0px));
+}
+
+.mascot-nav { width: 32px; height: 32px; }
+.mascot-sm { width: 30px; height: 30px; }
 
 .site-shell {
   position: relative;
@@ -116,12 +164,31 @@ html, body {
 }
 
 .app-window {
-  background: rgba(17, 18, 22, 0.94);
-  backdrop-filter: blur(20px);
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-window);
+  position: relative;
+  background: linear-gradient(155deg, rgba(28, 31, 42, 0.36) 0%, rgba(12, 13, 19, 0.50) 100%);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
   overflow: hidden;
+}
+
+.app-window::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: radial-gradient(320px circle at var(--glass-mx, 22%) var(--glass-my, 0%), rgba(255, 255, 255, 0.52), rgba(251, 146, 60, 0.28) 38%, rgba(255, 255, 255, 0.10) 70%, rgba(255, 255, 255, 0.04) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
 }
 
 .window-search-bar {
@@ -273,13 +340,14 @@ html, body {
   position: relative;
   width: 100%;
   min-height: 126px;
-  border-radius: 14px;
+  border-radius: 18px;
   overflow: hidden;
   background:
-    radial-gradient(120% 160% at var(--htg-mx, 70%) var(--htg-my, 20%), rgba(255, 255, 255, 0.14), transparent 55%),
-    conic-gradient(from 230deg at 40% 30%, #17122f, #1d2650, #12283c, #2f183d, #17122f);
+    radial-gradient(120% 140% at var(--htg-mx, 70%) var(--htg-my, 20%), rgba(255, 255, 255, 0.10), transparent 56%),
+    linear-gradient(155deg, rgba(28, 31, 42, 0.50) 0%, rgba(12, 13, 20, 0.66) 100%);
+  backdrop-filter: blur(22px) saturate(155%);
   transform: rotateX(var(--htg-ry, 0deg)) rotateY(var(--htg-rx, 0deg));
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   transform-style: preserve-3d;
   will-change: transform;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -289,18 +357,16 @@ html, body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: conic-gradient(from 0deg at var(--htg-mx, 70%) var(--htg-my, 25%), rgba(98, 230, 255, 0.44), rgba(255, 138, 225, 0.36), rgba(251, 146, 60, 0.42), rgba(177, 140, 255, 0.4), rgba(125, 255, 196, 0.36), rgba(98, 230, 255, 0.44));
-  mix-blend-mode: screen;
-  opacity: 0.55;
-  filter: blur(6px);
+  background: radial-gradient(280px circle at var(--htg-mx, 70%) var(--htg-my, 24%), rgba(255, 255, 255, 0.16) 0%, rgba(249, 115, 22, 0.14) 36%, rgba(99, 102, 241, 0.07) 64%, transparent 82%);
+  opacity: 0.78;
 }
 
 .htg-foil {
   position: absolute;
-  inset: -30%;
+  inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(104deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 3px, rgba(255, 255, 255, 0.038) 3px, rgba(255, 255, 255, 0.038) 4px, transparent 4px, transparent 7px);
-  mix-blend-mode: color-dodge;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 5px 5px;
   transform: translate(var(--htg-fx, 0px), var(--htg-fy, 0px));
 }
 
@@ -312,16 +378,17 @@ html, body {
   flex-direction: column;
   justify-content: flex-end;
   gap: 3px;
-  transform: translateZ(22px);
+  transform: translateZ(16px);
 }
 
 .htg-badge {
   align-self: flex-start;
   font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: rgb(125, 255, 196);
-  border: 1px solid rgba(125, 255, 196, 0.4);
+  letter-spacing: 0.11em;
+  color: #fdba74;
+  border: 1px solid rgba(249, 115, 22, 0.32);
+  background: rgba(249, 115, 22, 0.12);
   border-radius: 9999px;
   padding: 3px 9px;
   margin-bottom: auto;

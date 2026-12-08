@@ -38,25 +38,27 @@
     window.addEventListener(
       "pointermove",
       (evt) => {
-        const rect = host.getBoundingClientRect();
-        const x = evt.clientX - rect.left;
-        const y = evt.clientY - rect.top;
-        if (y < -40 || y > rect.height + 60) {
-          lastSample = null;
-          return;
-        }
+        const x = evt.clientX;
+        const y = evt.clientY;
         if (lastSample) {
           const dx = x - lastSample.x;
           const dy = y - lastSample.y;
           const steps = Math.min(10, Math.max(1, Math.floor(Math.hypot(dx, dy) / 16)));
           for (let i = 1; i <= steps; i += 1) {
             const t = i / steps;
-            pushSample(lastSample.x + dx * t, lastSample.y + dy * t, 0.9);
+            pushSample(lastSample.x + dx * t, lastSample.y + dy * t, 0.92);
           }
         } else {
           pushSample(x, y, 1.0);
         }
         lastSample = { x, y };
+
+        document.querySelectorAll(".liquid-glass").forEach((panel) => {
+          const pr = panel.getBoundingClientRect();
+          if (!pr.width || !pr.height) return;
+          panel.style.setProperty("--glass-mx", `${(((x - pr.left) / pr.width) * 100).toFixed(1)}%`);
+          panel.style.setProperty("--glass-my", `${(((y - pr.top) / pr.height) * 100).toFixed(1)}%`);
+        });
       },
       { passive: true }
     );
@@ -211,7 +213,14 @@
         : "";
 
     row.innerHTML = `
-      <div class="agent-dot" aria-hidden="true">V</div>
+      <span class="mascot-orb mascot-sm" aria-hidden="true">
+        <span class="mascot-dots"></span>
+        <span class="mascot-sheen"></span>
+        <svg class="mascot-eyes" viewBox="0 0 64 28" fill="none">
+          <path d="M12 22 L19 6 L26 20 L19 16 Z" fill="#FFFFFF" />
+          <path d="M38 20 L45 6 L52 22 L45 16 Z" fill="#FFFFFF" />
+        </svg>
+      </span>
       <div class="assistant-content">
         <div class="msg-meta">VeriDesk Assistant · ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>
         <div class="assistant-bubble">
