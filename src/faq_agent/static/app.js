@@ -1,42 +1,116 @@
 (() => {
-  /* Triangular Grid + Cursor Glow Backdrop */
-  const triangleBase = 48;
-  const container = document.querySelector(".triangle-container");
-  const glow = document.body.querySelector("#glow");
+  /* Interactive Top Banner Canvas (Atmospheric washes + Orange mouse trails) */
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const createTriangleSet = (_index, _column, row) => {
-    if (!container) return;
-    const el = document.createElement("div");
-    el.classList.add("triangle-set");
-    if (row % 2 === 0) el.classList.add("triangle-set--offset");
-    container.appendChild(el);
-  };
+  function initBannerCanvas() {
+    const canvas = document.getElementById("banner-canvas");
+    const host = document.querySelector(".hero-banner-bg");
+    if (!canvas || !host) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-  const instantiateGrid = () => {
-    if (!container) return;
-    container.innerHTML = "";
-    const width = window.innerWidth || document.body.clientWidth;
-    const height = window.innerHeight || document.body.clientHeight;
-    const columns = Math.ceil(width / (triangleBase * 2)) + 2;
-    const rows = Math.ceil((height / triangleBase) * 1.35) + 1;
-    container.style.setProperty("--columns", String(columns));
+    let width = 0;
+    let height = 0;
 
-    for (let y = 0; y < rows; y += 1) {
-      for (let x = 0; x < columns; x += 1) {
-        createTriangleSet(x + y * columns, x, y);
+    const resize = () => {
+      const rect = host.getBoundingClientRect();
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    const trailPoints = [];
+    let lastSample = null;
+    const MAX_AGE_MS = 1150;
+
+    const pushSample = (x, y, strength = 1.0) => {
+      trailPoints.push({ x, y, born: performance.now(), radius: 54, strength });
+      if (trailPoints.length > 140) trailPoints.splice(0, trailPoints.length - 140);
+    };
+
+    window.addEventListener(
+      "pointermove",
+      (evt) => {
+        const rect = host.getBoundingClientRect();
+        const x = evt.clientX - rect.left;
+        const y = evt.clientY - rect.top;
+        if (y < -40 || y > rect.height + 60) {
+          lastSample = null;
+          return;
+        }
+        if (lastSample) {
+          const dx = x - lastSample.x;
+          const dy = y - lastSample.y;
+          const steps = Math.min(10, Math.max(1, Math.floor(Math.hypot(dx, dy) / 16)));
+          for (let i = 1; i <= steps; i += 1) {
+            const t = i / steps;
+            pushSample(lastSample.x + dx * t, lastSample.y + dy * t, 0.9);
+          }
+        } else {
+          pushSample(x, y, 1.0);
+        }
+        lastSample = { x, y };
+      },
+      { passive: true }
+    );
+
+    const drawFrame = (now) => {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#070709";
+      ctx.fillRect(0, 0, width, height);
+
+      const t = prefersReducedMotion ? 0 : now * 0.00022;
+      const washes = [
+        { x: width * (0.24 + 0.06 * Math.sin(t)), y: height * 0.42, r: Math.max(width, height) * 0.42, inner: "rgba(33, 52, 128, 0.36)" },
+        { x: width * (0.52 + 0.05 * Math.cos(t * 0.85)), y: height * 0.36, r: Math.max(width, height) * 0.36, inner: "rgba(74, 34, 108, 0.28)" },
+        { x: width * (0.76 + 0.05 * Math.sin(t * 1.2)), y: height * 0.48, r: Math.max(width, height) * 0.34, inner: "rgba(154, 58, 18, 0.24)" },
+      ];
+
+      ctx.globalCompositeOperation = "lighter";
+      for (const w of washes) {
+        const g = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, w.r);
+        g.addColorStop(0, w.inner);
+        g.addColorStop(1, "rgba(7, 7, 9, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+        ctx.fill();
       }
-    }
-  };
 
-  window.addEventListener("resize", instantiateGrid);
-  instantiateGrid();
+      for (let i = trailPoints.length - 1; i >= 0; i -= 1) {
+        const pt = trailPoints[i];
+        const age = now - pt.born;
+        if (age >= MAX_AGE_MS) {
+          trailPoints.splice(i, 1);
+          continue;
+        }
+        const life = 1 - age / MAX_AGE_MS;
+        const ease = life * life;
+        const r = pt.radius + (1 - life) * 56;
+        const grad = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, r);
+        grad.addColorStop(0, `rgba(255, 168, 92, ${(0.34 * ease * pt.strength).toFixed(3)})`);
+        grad.addColorStop(0.4, `rgba(249, 115, 22, ${(0.24 * ease * pt.strength).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(7, 7, 9, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-  if (glow) {
-    window.addEventListener("pointermove", (event) => {
-      glow.style.top = `${event.clientY}px`;
-      glow.style.left = `${event.clientX}px`;
-    }, { passive: true });
+      if (!prefersReducedMotion || trailPoints.length > 0) requestAnimationFrame(drawFrame);
+    };
+
+    requestAnimationFrame(drawFrame);
   }
+
+  initBannerCanvas();
 
   document.querySelectorAll(".htg-wrap").forEach((wrap) => {
     const card = wrap.querySelector(".htg-card");
@@ -62,38 +136,21 @@
     });
   });
 
-  /* Application Views & Elements */
-  const views = {
-    welcome: document.getElementById("view-welcome"),
-    home: document.getElementById("view-home"),
-    chat: document.getElementById("view-chat"),
-    approval: document.getElementById("view-approval"),
-    eval: document.getElementById("view-eval"),
-  };
-
-  const bottomDock = document.getElementById("bottom-dock");
-  const dockButtons = document.querySelectorAll(".dock-item");
   const chatStream = document.getElementById("chat-stream");
   const chatForm = document.getElementById("chat-form");
   const chatInput = document.getElementById("chat-input");
-  const historyList = document.getElementById("history-list");
   const pendingBadge = document.getElementById("pending-badge");
-  const pendingCountText = document.getElementById("pending-count-text");
   const pendingDraftsList = document.getElementById("pending-drafts-list");
   const publishedBox = document.getElementById("published-box");
   const reviewerInput = document.getElementById("reviewer-name");
   const evalKpiGrid = document.getElementById("eval-kpi-grid");
   const evalResultsList = document.getElementById("eval-results-list");
-  const docsModal = document.getElementById("docs-modal");
   const docsFileList = document.getElementById("docs-file-list");
   const rulesPreview = document.getElementById("rules-preview");
-  const docCountLabel = document.getElementById("doc-count-label");
+  const docCountPill = document.getElementById("doc-count-pill");
+  const railDocsCount = document.getElementById("rail-docs-count");
   const reloadStatusLabel = document.getElementById("reload-status-label");
-  const btnToggleRules = document.getElementById("btn-toggle-rules");
-  const btnShowRules = document.getElementById("btn-show-rules");
 
-  const sessionHistory = [];
-  let activeHistoryFilter = "all";
   let activeEvalFilter = "all";
   let cachedEvalData = null;
 
@@ -105,77 +162,15 @@
       .replace(/"/g, "&quot;");
   }
 
-  function showView(name) {
-    Object.entries(views).forEach(([key, el]) => {
-      el.classList.toggle("active", key === name);
+  function switchTab(tabName) {
+    document.querySelectorAll(".rail-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tab === tabName);
     });
-    bottomDock.classList.toggle("hidden", name === "welcome");
-    dockButtons.forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.nav === name);
+    document.querySelectorAll(".view-pane").forEach((pane) => {
+      pane.classList.toggle("active", pane.id === `tab-${tabName}`);
     });
-    if (name === "approval") {
-      loadDrafts();
-    } else if (name === "eval") {
-      loadEval();
-    } else if (name === "chat") {
-      setTimeout(() => chatInput.focus(), 60);
-    }
-  }
-
-  function miniOrbHtml() {
-    return `
-      <div class="orb orb-sm" aria-hidden="true">
-        <span class="orb-sheen"></span>
-        <svg class="orb-eyes" viewBox="0 0 64 28" fill="none">
-          <path d="M12 22 L19 6 L26 20 L19 16 Z" fill="#FFFFFF" />
-          <path d="M38 20 L45 6 L52 22 L45 16 Z" fill="#FFFFFF" />
-        </svg>
-      </div>
-    `;
-  }
-
-  function formatTime() {
-    return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  }
-
-  function renderHistory() {
-    const filtered = sessionHistory.filter((item) => {
-      if (activeHistoryFilter === "grounded") return !item.response.refused;
-      if (activeHistoryFilter === "refused") return item.response.refused;
-      if (activeHistoryFilter === "pii") return item.response.pii_redactions.length > 0;
-      return true;
-    });
-
-    if (filtered.length === 0) {
-      historyList.innerHTML = `<div class="empty-card">No matching queries in this view yet.</div>`;
-      return;
-    }
-
-    historyList.innerHTML = filtered
-      .slice()
-      .reverse()
-      .map((item) => {
-        const r = item.response;
-        const statusPill = r.refused
-          ? `<span class="pill pill-refused">Refused · I don't know</span>`
-          : `<span class="pill pill-grounded">Grounded</span>`;
-        const piiPill =
-          r.pii_redactions.length > 0
-            ? `<span class="pill pill-pii">PII Redacted</span>`
-            : "";
-        return `
-          <button class="history-card" type="button" data-open-chat="true">
-            <div class="pill-strip">${statusPill}${piiPill}</div>
-            <div class="history-card-title">${escapeHtml(r.sanitized_query)}</div>
-            <div class="history-card-preview">${escapeHtml(r.answer.split("\n")[0].slice(0, 120))}</div>
-          </button>
-        `;
-      })
-      .join("");
-
-    historyList.querySelectorAll("[data-open-chat]").forEach((btn) => {
-      btn.addEventListener("click", () => showView("chat"));
-    });
+    if (tabName === "approval") loadDrafts();
+    if (tabName === "eval") loadEval();
   }
 
   function appendUserMessage(text) {
@@ -205,7 +200,7 @@
             ${resp.citations
               .map(
                 (c) => `
-              <details class="citation-details">
+              <details class="citation-details" open>
                 <summary>${escapeHtml(c.doc_file)} § ${escapeHtml(c.section)} (L${c.start_line}-L${c.end_line})</summary>
                 <p class="citation-quote">${escapeHtml(c.quote)}</p>
               </details>
@@ -216,9 +211,9 @@
         : "";
 
     row.innerHTML = `
-      ${miniOrbHtml()}
+      <div class="agent-dot" aria-hidden="true">V</div>
       <div class="assistant-content">
-        <div class="msg-meta">VeriDesk Assistant · ${formatTime()}</div>
+        <div class="msg-meta">VeriDesk Assistant · ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>
         <div class="assistant-bubble">
           <div class="pill-strip">${statusPill}${piiPill}</div>
           <div>${bodyText}</div>
@@ -240,7 +235,7 @@
         body: JSON.stringify(resp),
       });
       if (res.ok) {
-        queueBtn.textContent = "Queued for Review ✓";
+        queueBtn.textContent = "Queued ✓";
         loadDrafts();
       } else {
         queueBtn.disabled = false;
@@ -255,8 +250,7 @@
   async function askQuestion(rawQuestion) {
     const question = rawQuestion.trim();
     if (!question) return;
-
-    showView("chat");
+    switchTab("chat");
     const res = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -267,30 +261,25 @@
       appendUserMessage(question);
       return;
     }
-
     appendUserMessage(data.sanitized_query || question);
     appendAssistantMessage(data);
-
-    sessionHistory.push({ response: data });
-    renderHistory();
   }
 
   async function reloadDocs() {
-    if (reloadStatusLabel) reloadStatusLabel.textContent = "Reloading...";
+    if (reloadStatusLabel) reloadStatusLabel.textContent = "Reloading";
     const res = await fetch("/api/reload", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: "{}",
     });
     if (res.ok) {
-      const data = await res.json();
       await loadDocsInfo();
-      if (reloadStatusLabel) reloadStatusLabel.textContent = `Loaded (${data.docs_count})`;
+      if (reloadStatusLabel) reloadStatusLabel.textContent = "Reloaded";
       setTimeout(() => {
-        if (reloadStatusLabel) reloadStatusLabel.textContent = "Reload Doc/";
-      }, 1800);
+        if (reloadStatusLabel) reloadStatusLabel.textContent = "Reload";
+      }, 1500);
     } else if (reloadStatusLabel) {
-      reloadStatusLabel.textContent = "Reload Doc/";
+      reloadStatusLabel.textContent = "Reload";
     }
   }
 
@@ -300,34 +289,31 @@
     const data = await res.json();
     const pending = (data.drafts || []).filter((d) => d.status === "pending");
     pendingBadge.textContent = String(pending.length);
-    pendingCountText.textContent = `${pending.length} pending`;
 
     if (pending.length === 0) {
-      pendingDraftsList.innerHTML = `<div class="empty-card">No pending drafts. Queue an answer from Chat to review it here.</div>`;
+      pendingDraftsList.innerHTML = `<div class="sub-card"><p>No pending drafts.</p></div>`;
     } else {
       pendingDraftsList.innerHTML = pending
         .map(
           (d) => `
-        <div class="draft-card" data-draft-id="${escapeHtml(d.draft_id)}">
+        <div class="sub-card" data-draft-id="${escapeHtml(d.draft_id)}">
           <div class="pill-strip">
             <span class="pill pill-pii">Draft #${escapeHtml(d.draft_id)}</span>
             ${d.refused ? '<span class="pill pill-refused">Refused</span>' : '<span class="pill pill-grounded">Grounded</span>'}
           </div>
-          <div class="history-card-title">${escapeHtml(d.sanitized_query)}</div>
-          <div class="history-card-preview">${escapeHtml(d.answer)}</div>
-          <div style="margin-top:8px;">
-            <input class="draft-note-input" type="text" placeholder="Optional reviewer note..." />
-          </div>
-          <div class="draft-actions">
-            <button class="btn-approve" type="button">Approve &amp; Publish</button>
-            <button class="btn-reject" type="button">Reject</button>
+          <h4>${escapeHtml(d.sanitized_query)}</h4>
+          <p style="margin-bottom:8px;">${escapeHtml(d.answer)}</p>
+          <input class="input-sm draft-note-input" type="text" placeholder="Optional reviewer note..." style="margin-bottom:8px;" />
+          <div style="display:flex; gap:8px;">
+            <button class="btn-primary-sm btn-approve" type="button">Approve &amp; Publish</button>
+            <button class="btn-secondary-sm btn-reject" type="button">Reject</button>
           </div>
         </div>
       `
         )
         .join("");
 
-      pendingDraftsList.querySelectorAll(".draft-card").forEach((card) => {
+      pendingDraftsList.querySelectorAll("[data-draft-id]").forEach((card) => {
         const draftId = card.dataset.draftId;
         const noteInput = card.querySelector(".draft-note-input");
         card.querySelector(".btn-approve").addEventListener("click", async () => {
@@ -351,15 +337,13 @@
       });
     }
 
-    publishedBox.textContent = data.published_markdown
-      ? data.published_markdown
-      : "No approved FAQ entries published yet.";
+    publishedBox.textContent = data.published_markdown || "No approved FAQ entries published yet.";
   }
 
   function renderEval() {
     if (!cachedEvalData || !cachedEvalData.summary) {
       evalKpiGrid.innerHTML = "";
-      evalResultsList.innerHTML = `<div class="empty-card">No evaluation report found yet. Run <code>python3 run.py eval</code> first.</div>`;
+      evalResultsList.innerHTML = `<div class="sub-card"><p>Run python3 run.py eval first.</p></div>`;
       return;
     }
 
@@ -380,13 +364,13 @@
     evalResultsList.innerHTML = rows
       .map(
         (r) => `
-      <div class="eval-card">
+      <div class="sub-card">
         <div class="pill-strip">
           <span class="pill ${r.passed ? "pill-grounded" : "pill-fail"}">${r.passed ? "PASS" : "FAIL"}</span>
           <span class="pill pill-pii">${escapeHtml(r.id)} · ${escapeHtml(r.category)}</span>
         </div>
-        <div class="history-card-title">${escapeHtml(r.question)}</div>
-        <div class="history-card-preview">${escapeHtml(r.notes)}</div>
+        <h4>${escapeHtml(r.question)}</h4>
+        <p>${escapeHtml(r.notes)}</p>
       </div>
     `
       )
@@ -405,9 +389,9 @@
     if (!res.ok) return;
     const data = await res.json();
     const docs = data.docs || [];
-    docCountLabel.textContent = `${docs.length} Docs`;
-    if (btnToggleRules) btnToggleRules.textContent = `Indexed Files (${docs.length})`;
-    docsFileList.innerHTML = docs.map((name) => `<li>Doc/${escapeHtml(name)}</li>`).join("");
+    if (docCountPill) docCountPill.textContent = `${docs.length} Docs Indexed`;
+    if (railDocsCount) railDocsCount.textContent = String(docs.length);
+    docsFileList.innerHTML = docs.map((name) => `<div class="doc-item">Doc/${escapeHtml(name)}</div>`).join("");
   }
 
   async function loadRulesPreview() {
@@ -417,68 +401,25 @@
     rulesPreview.textContent = data.content || "No _RULES_FOR_ADDING_DATA.md found.";
   }
 
-  // Event bindings
-  document.getElementById("btn-get-started").addEventListener("click", () => showView("home"));
-  document.getElementById("btn-start-chat").addEventListener("click", () => showView("chat"));
-  document.getElementById("btn-view-all-chat").addEventListener("click", () => showView("chat"));
-  document.getElementById("btn-chat-back").addEventListener("click", () => showView("home"));
-  document.getElementById("btn-bookmark-queue").addEventListener("click", () => showView("approval"));
-  document.getElementById("btn-refresh-drafts").addEventListener("click", loadDrafts);
+  document.querySelectorAll(".rail-btn").forEach((btn) => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+  document.querySelectorAll(".prompt-chip").forEach((chip) => {
+    chip.addEventListener("click", () => askQuestion(chip.dataset.prompt || ""));
+  });
+  document.getElementById("btn-orb-create").addEventListener("click", () => {
+    switchTab("chat");
+    chatInput.focus();
+  });
+  document.getElementById("btn-orb-reload").addEventListener("click", reloadDocs);
+  document.getElementById("btn-modal-reload").addEventListener("click", reloadDocs);
+  document.getElementById("btn-orb-approve").addEventListener("click", () => switchTab("approval"));
+  document.getElementById("btn-show-rules").addEventListener("click", loadRulesPreview);
   document.getElementById("btn-refresh-eval").addEventListener("click", loadEval);
 
-  document.getElementById("btn-orb-create").addEventListener("click", () => showView("chat"));
-  document.getElementById("btn-orb-reload").addEventListener("click", reloadDocs);
-  document.getElementById("btn-orb-approve").addEventListener("click", () => showView("approval"));
-
-  document.getElementById("btn-docs-pill").addEventListener("click", () => {
-    docsModal.classList.remove("hidden");
-  });
-  document.getElementById("btn-close-docs").addEventListener("click", () => {
-    docsModal.classList.add("hidden");
-  });
-  docsModal.addEventListener("click", (evt) => {
-    if (evt.target === docsModal) docsModal.classList.add("hidden");
-  });
-
-  btnToggleRules.addEventListener("click", () => {
-    btnToggleRules.classList.add("active");
-    btnShowRules.classList.remove("active");
-    docsFileList.classList.remove("hidden");
-    rulesPreview.classList.add("hidden");
-  });
-
-  btnShowRules.addEventListener("click", async () => {
-    btnShowRules.classList.add("active");
-    btnToggleRules.classList.remove("active");
-    docsFileList.classList.add("hidden");
-    rulesPreview.classList.remove("hidden");
-    await loadRulesPreview();
-  });
-
-  document.getElementById("btn-modal-reload").addEventListener("click", reloadDocs);
-
-  document.querySelectorAll("[data-nav]").forEach((btn) => {
-    btn.addEventListener("click", () => showView(btn.dataset.nav));
-  });
-
-  document.querySelectorAll(".quick-card").forEach((card) => {
-    card.addEventListener("click", () => {
-      askQuestion(card.dataset.prompt || "");
-    });
-  });
-
-  document.querySelectorAll("[data-filter]").forEach((chip) => {
+  document.querySelectorAll(".eval-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
-      document.querySelectorAll("[data-filter]").forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      activeHistoryFilter = chip.dataset.filter;
-      renderHistory();
-    });
-  });
-
-  document.querySelectorAll("[data-eval-filter]").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      document.querySelectorAll("[data-eval-filter]").forEach((c) => c.classList.remove("active"));
+      document.querySelectorAll(".eval-chip").forEach((c) => c.classList.remove("active"));
       chip.classList.add("active");
       activeEvalFilter = chip.dataset.evalFilter;
       renderEval();
@@ -494,4 +435,5 @@
 
   loadDocsInfo();
   loadDrafts();
+  loadEval();
 })();
