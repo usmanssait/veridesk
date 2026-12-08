@@ -66,6 +66,8 @@ def load_documents(docs_dir: Path, project_root: Path | None = None) -> list[Doc
     chunks: list[DocumentChunk] = []
 
     for md_path in sorted(docs_path.glob("*.md")):
+        if md_path.name.startswith("_"):
+            continue
         raw_lines = md_path.read_text(encoding="utf-8").splitlines()
         try:
             rel_path = md_path.relative_to(base_root).as_posix()

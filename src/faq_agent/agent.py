@@ -10,7 +10,7 @@ from .pii import redact_pii
 from .retriever import BM25Retriever, RetrievalHit
 
 REFUSAL_MESSAGE = (
-    "I don't know. The defined KJSIT IT department documents do not contain "
+    "I don't know. The defined KJSIT AI-DS department documents do not contain "
     "information to answer this question."
 )
 

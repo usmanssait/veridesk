@@ -1,4 +1,44 @@
 (() => {
+  /* Triangular Grid + Cursor Glow Backdrop */
+  const triangleBase = 48;
+  const container = document.querySelector(".triangle-container");
+  const glow = document.body.querySelector("#glow");
+
+  const createTriangleSet = (_index, _column, row) => {
+    if (!container) return;
+    const el = document.createElement("div");
+    el.classList.add("triangle-set");
+    if (row % 2 === 0) el.classList.add("triangle-set--offset");
+    container.appendChild(el);
+  };
+
+  const instantiateGrid = () => {
+    if (!container) return;
+    container.innerHTML = "";
+    const width = document.body.clientWidth || window.innerWidth;
+    const height = (document.body.clientHeight || window.innerHeight) * 0.44;
+    const columns = Math.ceil(width / (triangleBase * 2)) + 1;
+    const rows = Math.ceil((height / triangleBase) * 1.733);
+    container.style.setProperty("--columns", String(columns));
+
+    for (let y = 0; y < rows; y += 1) {
+      for (let x = 0; x < columns; x += 1) {
+        createTriangleSet(x + y * columns, x, y);
+      }
+    }
+  };
+
+  window.addEventListener("resize", instantiateGrid);
+  instantiateGrid();
+
+  if (glow) {
+    window.addEventListener("mousemove", (event) => {
+      glow.style.top = `${event.clientY}px`;
+      glow.style.left = `${event.clientX}px`;
+    });
+  }
+
+  /* Application Views & Elements */
   const views = {
     welcome: document.getElementById("view-welcome"),
     home: document.getElementById("view-home"),
@@ -22,7 +62,11 @@
   const evalResultsList = document.getElementById("eval-results-list");
   const docsModal = document.getElementById("docs-modal");
   const docsFileList = document.getElementById("docs-file-list");
+  const rulesPreview = document.getElementById("rules-preview");
   const docCountLabel = document.getElementById("doc-count-label");
+  const reloadStatusLabel = document.getElementById("reload-status-label");
+  const btnToggleRules = document.getElementById("btn-toggle-rules");
+  const btnShowRules = document.getElementById("btn-show-rules");
 
   const sessionHistory = [];
   let activeHistoryFilter = "all";
@@ -150,7 +194,7 @@
     row.innerHTML = `
       ${miniOrbHtml()}
       <div class="assistant-content">
-        <div class="msg-meta">KJSIT FAQ Assistant · ${formatTime()}</div>
+        <div class="msg-meta">VeriDesk Assistant · ${formatTime()}</div>
         <div class="assistant-bubble">
           <div class="pill-strip">${statusPill}${piiPill}</div>
           <div>${bodyText}</div>
@@ -200,12 +244,30 @@
       return;
     }
 
-    // Show sanitized query in chat bubble when PII was scrubbed
     appendUserMessage(data.sanitized_query || question);
     appendAssistantMessage(data);
 
     sessionHistory.push({ response: data });
     renderHistory();
+  }
+
+  async function reloadDocs() {
+    if (reloadStatusLabel) reloadStatusLabel.textContent = "Reloading...";
+    const res = await fetch("/api/reload", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    });
+    if (res.ok) {
+      const data = await res.json();
+      await loadDocsInfo();
+      if (reloadStatusLabel) reloadStatusLabel.textContent = `Loaded (${data.docs_count})`;
+      setTimeout(() => {
+        if (reloadStatusLabel) reloadStatusLabel.textContent = "Reload Doc/";
+      }, 1800);
+    } else if (reloadStatusLabel) {
+      reloadStatusLabel.textContent = "Reload Doc/";
+    }
   }
 
   async function loadDrafts() {
@@ -245,7 +307,7 @@
         const draftId = card.dataset.draftId;
         const noteInput = card.querySelector(".draft-note-input");
         card.querySelector(".btn-approve").addEventListener("click", async () => {
-          const reviewer = reviewerInput.value.trim() || "IT Faculty Reviewer";
+          const reviewer = reviewerInput.value.trim() || "AI-DS Faculty Reviewer";
           await fetch("/api/drafts/approve", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -254,7 +316,7 @@
           loadDrafts();
         });
         card.querySelector(".btn-reject").addEventListener("click", async () => {
-          const reviewer = reviewerInput.value.trim() || "IT Faculty Reviewer";
+          const reviewer = reviewerInput.value.trim() || "AI-DS Faculty Reviewer";
           await fetch("/api/drafts/reject", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -320,7 +382,15 @@
     const data = await res.json();
     const docs = data.docs || [];
     docCountLabel.textContent = `${docs.length} Docs`;
-    docsFileList.innerHTML = docs.map((name) => `<li>docs/${escapeHtml(name)}</li>`).join("");
+    if (btnToggleRules) btnToggleRules.textContent = `Indexed Files (${docs.length})`;
+    docsFileList.innerHTML = docs.map((name) => `<li>Doc/${escapeHtml(name)}</li>`).join("");
+  }
+
+  async function loadRulesPreview() {
+    const res = await fetch("/api/rules");
+    if (!res.ok) return;
+    const data = await res.json();
+    rulesPreview.textContent = data.content || "No _RULES_FOR_ADDING_DATA.md found.";
   }
 
   // Event bindings
@@ -332,6 +402,10 @@
   document.getElementById("btn-refresh-drafts").addEventListener("click", loadDrafts);
   document.getElementById("btn-refresh-eval").addEventListener("click", loadEval);
 
+  document.getElementById("btn-orb-create").addEventListener("click", () => showView("chat"));
+  document.getElementById("btn-orb-reload").addEventListener("click", reloadDocs);
+  document.getElementById("btn-orb-approve").addEventListener("click", () => showView("approval"));
+
   document.getElementById("btn-docs-pill").addEventListener("click", () => {
     docsModal.classList.remove("hidden");
   });
@@ -341,6 +415,23 @@
   docsModal.addEventListener("click", (evt) => {
     if (evt.target === docsModal) docsModal.classList.add("hidden");
   });
+
+  btnToggleRules.addEventListener("click", () => {
+    btnToggleRules.classList.add("active");
+    btnShowRules.classList.remove("active");
+    docsFileList.classList.remove("hidden");
+    rulesPreview.classList.add("hidden");
+  });
+
+  btnShowRules.addEventListener("click", async () => {
+    btnShowRules.classList.add("active");
+    btnToggleRules.classList.remove("active");
+    docsFileList.classList.add("hidden");
+    rulesPreview.classList.remove("hidden");
+    await loadRulesPreview();
+  });
+
+  document.getElementById("btn-modal-reload").addEventListener("click", reloadDocs);
 
   document.querySelectorAll("[data-nav]").forEach((btn) => {
     btn.addEventListener("click", () => showView(btn.dataset.nav));

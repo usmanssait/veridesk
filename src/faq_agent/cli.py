@@ -28,7 +28,7 @@ def _print_response(resp) -> None:
 
 def _cmd_ask(args: argparse.Namespace) -> int:
     root = _project_root()
-    agent = CampusFAQAgent(docs_dir=root / "docs", project_root=root)
+    agent = CampusFAQAgent(docs_dir=root / "Doc", project_root=root)
     resp = agent.answer(args.question)
     _print_response(resp)
     if args.queue:
@@ -39,10 +39,10 @@ def _cmd_ask(args: argparse.Namespace) -> int:
 
 def _cmd_chat(_args: argparse.Namespace) -> int:
     root = _project_root()
-    agent = CampusFAQAgent(docs_dir=root / "docs", project_root=root)
+    agent = CampusFAQAgent(docs_dir=root / "Doc", project_root=root)
     outbox = root / "outbox"
     last_resp = None
-    print("KJSIT IT Campus FAQ Agent (Offline Mode). Type '/queue' to stage last answer, '/quit' to exit.\n")
+    print("VeriDesk — KJSIT AI-DS Campus FAQ Assistant (Offline Mode). Type '/queue' to stage last answer, '/quit' to exit.\n")
     while True:
         try:
             query = input("You> ").strip()

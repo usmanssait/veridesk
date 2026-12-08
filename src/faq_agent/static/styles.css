@@ -7,7 +7,7 @@
   --accent: #6457e8;
   --accent-soft: #eeecff;
   --border-soft: rgba(23, 23, 37, 0.06);
-  --shadow-shell: 0 28px 65px rgba(32, 34, 68, 0.12), 0 4px 16px rgba(32, 34, 68, 0.05);
+  --shadow-shell: 0 28px 65px rgba(32, 34, 68, 0.14), 0 4px 16px rgba(32, 34, 68, 0.05);
   --shadow-card: 0 10px 26px rgba(35, 38, 82, 0.06);
   --radius-shell: 32px;
   --radius-card: 22px;
@@ -27,9 +27,79 @@ body {
   background: radial-gradient(circle at 20% 20%, #f1f0fa 0%, var(--bg-stage) 58%, #e2e6f2 100%);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Interactive Triangular Grid + Cursor Glow (Adapted to Pastel Theme) */
+#glow {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  width: 340px;
+  height: 340px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(116, 95, 245, 0.28) 0%,
+    rgba(216, 75, 160, 0.16) 42%,
+    rgba(255, 146, 112, 0.08) 68%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+  transition: top 0.08s ease-out, left 0.08s ease-out;
+}
+
+.triangle-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 44vh;
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 16), 96px);
+  justify-content: center;
+  align-content: start;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.triangle-set {
+  position: relative;
+  width: 96px;
+  height: 83px;
+}
+
+.triangle-set::before,
+.triangle-set::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.triangle-set::before {
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(100, 87, 232, 0.06));
+  border: 1px solid rgba(100, 87, 232, 0.06);
+}
+
+.triangle-set::after {
+  clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+  background: linear-gradient(180deg, rgba(255, 214, 198, 0.16), rgba(255, 255, 255, 0.32));
+}
+
+.triangle-set--offset {
+  transform: translateX(48px);
 }
 
 .stage {
+  position: relative;
+  z-index: 2;
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -43,10 +113,11 @@ body {
   max-width: 520px;
   min-height: 760px;
   max-height: 92vh;
-  background: var(--bg-app);
+  background: rgba(247, 248, 252, 0.94);
+  backdrop-filter: blur(12px);
   border-radius: var(--radius-shell);
   box-shadow: var(--shadow-shell);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -140,6 +211,87 @@ body {
   50% { transform: translateY(-7px); }
 }
 
+/* Tactile Glossy Orb Button Stack */
+.button-stack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 2px 0 16px;
+}
+
+.btn-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.orb-btn {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.orb-btn::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  right: 10px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.orb-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.orb-btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-teal {
+  background: linear-gradient(145deg, #64d8cb 0%, #2fb5a8 100%);
+  box-shadow: 0 10px 22px rgba(47, 181, 168, 0.28);
+}
+
+.btn-teal svg { stroke: #ffffff; }
+
+.btn-silver {
+  background: linear-gradient(145deg, #ffffff 0%, #e4e8f5 100%);
+  box-shadow: 0 10px 22px rgba(90, 98, 138, 0.16);
+}
+
+.btn-silver svg { stroke: #343752; }
+
+.btn-mauve {
+  background: linear-gradient(145deg, #9887f8 0%, #6457e8 100%);
+  box-shadow: 0 10px 22px rgba(100, 87, 232, 0.28);
+}
+
+.btn-mauve svg { stroke: #ffffff; }
+
+.btn-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
 /* Welcome View */
 .welcome-body {
   flex: 1;
@@ -153,7 +305,7 @@ body {
 
 .welcome-title {
   margin: 0;
-  font-size: 31px;
+  font-size: 30px;
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -197,7 +349,7 @@ body {
 
 .welcome-subtitle {
   margin: 0;
-  max-width: 310px;
+  max-width: 340px;
   font-size: 14.5px;
   line-height: 1.55;
   color: var(--text-secondary);
@@ -691,7 +843,7 @@ body {
   background: #5245d8;
 }
 
-/* Subpages: Approval & Eval */
+/* Subpages */
 .subpage-header h2 {
   margin: 0;
   font-size: 21px;
@@ -856,7 +1008,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 18px;
   z-index: 20;
 }
 
@@ -866,7 +1018,9 @@ body {
 
 .modal-card {
   width: 100%;
-  max-width: 420px;
+  max-width: 470px;
+  max-height: 82vh;
+  overflow-y: auto;
   background: var(--surface);
   border-radius: 24px;
   padding: 18px;
@@ -890,6 +1044,13 @@ body {
   margin: 8px 0 12px;
 }
 
+.modal-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
 .docs-list {
   list-style: none;
   padding: 0;
@@ -905,6 +1066,22 @@ body {
   border-radius: 12px;
   font-size: 12.5px;
   font-weight: 600;
+}
+
+.rules-pre {
+  background: #f6f6fc;
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+}
+
+.hidden {
+  display: none !important;
 }
 
 @media (min-width: 780px) {

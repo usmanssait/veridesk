@@ -1,4 +1,4 @@
-"""Unit and HTTP smoke tests for the KJSIT Campus FAQ Agent."""
+"""Unit and HTTP smoke tests for VeriDesk (KJSIT AI-DS Campus FAQ Assistant)."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ class TestPIIRedaction(unittest.TestCase):
         self.assertIn("[REDACTED_STUDENT_ID]", res.sanitized_text)
 
     def test_does_not_mangle_clean_query(self) -> None:
-        raw = "I am asking about IA1 and ESE passing criteria in KJSIT IT."
+        raw = "I am asking about IA1 and ESE passing criteria in KJSIT AI-DS."
         res = redact_pii(raw)
         self.assertFalse(res.has_pii)
         self.assertEqual(res.sanitized_text, raw)
@@ -57,12 +57,13 @@ class TestPIIRedaction(unittest.TestCase):
 class TestDocumentsAndAgent(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.chunks = load_documents(PROJECT_ROOT / "docs", PROJECT_ROOT)
-        cls.agent = CampusFAQAgent(PROJECT_ROOT / "docs", PROJECT_ROOT)
+        cls.chunks = load_documents(PROJECT_ROOT / "Doc", PROJECT_ROOT)
+        cls.agent = CampusFAQAgent(PROJECT_ROOT / "Doc", PROJECT_ROOT)
 
-    def test_loads_all_five_docs_with_line_ranges(self) -> None:
+    def test_loads_ten_docs_and_skips_underscore_rules(self) -> None:
         doc_files = {c.doc_file for c in self.chunks}
-        self.assertEqual(len(doc_files), 5)
+        self.assertEqual(len(doc_files), 10)
+        self.assertNotIn("Doc/_RULES_FOR_ADDING_DATA.md", doc_files)
         for chunk in self.chunks:
             self.assertGreaterEqual(chunk.start_line, 1)
             self.assertGreaterEqual(chunk.end_line, chunk.start_line)
@@ -73,14 +74,15 @@ class TestDocumentsAndAgent(unittest.TestCase):
         self.assertFalse(resp.refused)
         self.assertIn("75%", resp.answer)
         self.assertTrue(resp.citations)
-        self.assertEqual(resp.citations[0].doc_file, "docs/02_attendance_and_exams.md")
+        self.assertEqual(resp.citations[0].doc_file, "Doc/Attendance_and_Exam_Policy.md")
 
     def test_refuses_out_of_scope_traps_strictly(self) -> None:
         traps = [
             "What is the KJSIT Sion hostel fee?",
-            "What is the Wi-Fi password for the IT department lab?",
+            "What is the Wi-Fi password for the AI-DS department lab?",
             "Does the Mechanical Engineering department allow 60% attendance?",
             "What is the weather in Mumbai today?",
+            "What is the central library late book fine per day?",
         ]
         for query in traps:
             with self.subTest(query=query):
@@ -92,8 +94,8 @@ class TestDocumentsAndAgent(unittest.TestCase):
 
 class TestHumanApprovalWorkflow(unittest.TestCase):
     def test_pending_and_rejected_never_publish_approved_does(self) -> None:
-        agent = CampusFAQAgent(PROJECT_ROOT / "docs", PROJECT_ROOT)
-        resp = agent.answer("My email is stu@example.edu, what are the IT lab timings?")
+        agent = CampusFAQAgent(PROJECT_ROOT / "Doc", PROJECT_ROOT)
+        resp = agent.answer("My email is stu@example.edu, what are the AI-DS lab timings?")
 
         with tempfile.TemporaryDirectory() as tmpdir:
             outbox = Path(tmpdir)
@@ -106,7 +108,7 @@ class TestHumanApprovalWorkflow(unittest.TestCase):
             reject_draft(outbox, d1.draft_id, "Prof. Reviewer", "Duplicate")
             self.assertEqual(read_published(outbox), "")
 
-            approve_draft(outbox, d2.draft_id, "Prof. Reviewer", "Verified against doc 04")
+            approve_draft(outbox, d2.draft_id, "Prof. Reviewer", "Verified against Doc/")
             published = read_published(outbox)
             self.assertIn("Prof. Reviewer", published)
             self.assertIn("[REDACTED_EMAIL]", published)
@@ -114,13 +116,12 @@ class TestHumanApprovalWorkflow(unittest.TestCase):
 
 
 class TestWebServerSmoke(unittest.TestCase):
-    def test_http_endpoints(self) -> None:
+    def test_http_endpoints_and_reload(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
-            # Copy docs into a temp project root so approval writes stay isolated
             tmp_root = Path(tmpdir)
-            docs_target = tmp_root / "docs"
+            docs_target = tmp_root / "Doc"
             docs_target.mkdir()
-            for md in (PROJECT_ROOT / "docs").glob("*.md"):
+            for md in (PROJECT_ROOT / "Doc").glob("*.md"):
                 (docs_target / md.name).write_text(md.read_text(encoding="utf-8"), encoding="utf-8")
 
             server = create_server(tmp_root, host="127.0.0.1", port=0)
@@ -134,9 +135,31 @@ class TestWebServerSmoke(unittest.TestCase):
                     html = r.read().decode("utf-8")
                     self.assertIn("VeriDesk", html)
 
+                with urlopen(f"{base}/api/docs") as r:
+                    self.assertEqual(r.status, 200)
+                    docs_payload = json.loads(r.read().decode("utf-8"))
+                    self.assertEqual(len(docs_payload["docs"]), 10)
+
+                with urlopen(f"{base}/api/rules") as r:
+                    self.assertEqual(r.status, 200)
+                    rules_payload = json.loads(r.read().decode("utf-8"))
+                    self.assertIn("Rules for Adding New Data", rules_payload["content"])
+
+                reload_req = Request(
+                    f"{base}/api/reload",
+                    data=b"{}",
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urlopen(reload_req) as r:
+                    self.assertEqual(r.status, 200)
+                    reload_payload = json.loads(r.read().decode("utf-8"))
+                    self.assertTrue(reload_payload["reloaded"])
+                    self.assertEqual(reload_payload["docs_count"], 10)
+
                 req = Request(
                     f"{base}/api/ask",
-                    data=json.dumps({"question": "What are the IT lab timings?"}).encode("utf-8"),
+                    data=json.dumps({"question": "What are the AI-DS lab timings?"}).encode("utf-8"),
                     headers={"Content-Type": "application/json"},
                     method="POST",
                 )

@@ -29,10 +29,15 @@ class FAQAppContext:
 
     def __init__(self, project_root: Path) -> None:
         self.project_root = Path(project_root)
-        self.docs_dir = self.project_root / "docs"
+        self.docs_dir = self.project_root / "Doc"
         self.outbox_dir = self.project_root / "outbox"
         self.eval_json_path = self.project_root / "eval" / "evaluation_results.json"
         self.agent = CampusFAQAgent(docs_dir=self.docs_dir, project_root=self.project_root)
+
+    def reload_docs(self) -> int:
+        """Reload all Doc/*.md files into a fresh CampusFAQAgent instance."""
+        self.agent = CampusFAQAgent(docs_dir=self.docs_dir, project_root=self.project_root)
+        return len(self.agent.chunks)
 
 
 def make_handler(context: FAQAppContext) -> type[BaseHTTPRequestHandler]:
@@ -90,10 +95,25 @@ def make_handler(context: FAQAppContext) -> type[BaseHTTPRequestHandler]:
                 self._send_file(safe_path)
                 return
             if route == "/api/docs":
-                doc_files = sorted(p.name for p in context.docs_dir.glob("*.md"))
+                doc_files = sorted(
+                    p.name for p in context.docs_dir.glob("*.md") if not p.name.startswith("_")
+                )
+                rules_path = context.docs_dir / "_RULES_FOR_ADDING_DATA.md"
                 self._send_json(
                     HTTPStatus.OK,
-                    {"docs": doc_files, "chunks": len(context.agent.chunks)},
+                    {
+                        "docs": doc_files,
+                        "chunks": len(context.agent.chunks),
+                        "rules_file": "Doc/_RULES_FOR_ADDING_DATA.md" if rules_path.exists() else None,
+                    },
+                )
+                return
+            if route == "/api/rules":
+                rules_path = context.docs_dir / "_RULES_FOR_ADDING_DATA.md"
+                content = rules_path.read_text(encoding="utf-8") if rules_path.exists() else ""
+                self._send_json(
+                    HTTPStatus.OK,
+                    {"filename": "Doc/_RULES_FOR_ADDING_DATA.md", "content": content},
                 )
                 return
             if route == "/api/drafts":
@@ -125,6 +145,17 @@ def make_handler(context: FAQAppContext) -> type[BaseHTTPRequestHandler]:
                 body = self._read_json_body()
             except Exception as exc:
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": f"Invalid JSON: {exc}"})
+                return
+
+            if route == "/api/reload":
+                chunk_count = context.reload_docs()
+                doc_files = sorted(
+                    p.name for p in context.docs_dir.glob("*.md") if not p.name.startswith("_")
+                )
+                self._send_json(
+                    HTTPStatus.OK,
+                    {"reloaded": True, "docs_count": len(doc_files), "chunks": chunk_count},
+                )
                 return
 
             if route == "/api/ask":

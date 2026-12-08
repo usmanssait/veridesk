@@ -190,7 +190,7 @@ SYNONYM_MAP: dict[str, set[str]] = {
     "score": {"mark"},
     "pass": {"passing", "minimum"},
     "deadlin": {"last", "cutoff", "due", "freez"},
-    "requir": {"must", "mandatori", "minimum", "criteria"},
+    "requir": {"must", "mandatori"},
     "size": {"team", "group", "consist"},
     "member": {"student", "team", "group"},
     "wipe": {"clear", "delet", "wiping"},
@@ -288,7 +288,7 @@ class BM25Retriever:
         for chunk in chunks:
             heading_toks = tokenize(chunk.section, keep_generic=True)
             body_toks = tokenize(chunk.text, keep_generic=True)
-            # Heading boost: repeat heading tokens for BM25 weighting
+            # Heading boost: repeat section tokens for BM25 weighting
             combined = heading_toks + heading_toks + body_toks
             tf = Counter(combined)
             self._doc_tokens.append(combined)

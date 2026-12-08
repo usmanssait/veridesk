@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeriDesk — Campus FAQ Assistant</title>
+  <title>VeriDesk — KJSIT AI-DS Campus FAQ Assistant</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <div class="stage">
-    <main class="app-shell" aria-label="KJSIT Campus FAQ Assistant">
+  <div id="glow" aria-hidden="true"></div>
+  <div class="triangle-container" aria-hidden="true"></div>
 
-      <!-- 1. WELCOME VIEW (Center reference screen) -->
+  <div class="stage">
+    <main class="app-shell" aria-label="VeriDesk KJSIT AI-DS Campus FAQ Assistant">
+
+      <!-- 1. WELCOME VIEW -->
       <section id="view-welcome" class="view active">
         <div class="welcome-body">
           <h1 class="welcome-title">
             Your <span class="accent">VeriDesk</span><br />
-            <span class="accent">Assistant</span> for KJSIT IT
+            <span class="accent">Assistant</span> for KJSIT AI-DS
           </h1>
 
           <div class="orb-hero-stage" aria-hidden="true">
@@ -31,7 +34,7 @@
           </div>
 
           <p class="welcome-subtitle">
-            Get grounded answers strictly from KJSIT IT department documents — or an honest “I don’t know.”
+            Grounded answers strictly from 10 KJSIT AI-DS department docs in <code>Doc/</code> — or an honest “I don’t know.”
           </p>
 
           <button id="btn-get-started" class="btn-get-started" type="button">
@@ -41,16 +44,16 @@
         </div>
       </section>
 
-      <!-- 2. HOME DASHBOARD VIEW (Left reference screen) -->
+      <!-- 2. HOME DASHBOARD VIEW -->
       <section id="view-home" class="view">
         <header class="home-header">
           <div>
-            <h2 class="greeting-title">Hi, KJSIT Student</h2>
+            <h2 class="greeting-title">Hi, AI-DS Student</h2>
             <p class="greeting-sub">How may I help you today?</p>
           </div>
-          <button id="btn-docs-pill" class="icon-circle-btn" type="button" title="View indexed department docs">
+          <button id="btn-docs-pill" class="icon-circle-btn" type="button" title="View indexed Doc/ files & rules">
             <span class="dot-online"></span>
-            <span id="doc-count-label">5 Docs</span>
+            <span id="doc-count-label">10 Docs</span>
           </button>
         </header>
 
@@ -65,39 +68,70 @@
             </div>
           </div>
           <div class="hero-copy">
-            <span class="status-tag">✦ 100% Offline · Grounded</span>
-            <h3>Ask KJSIT IT Docs<br />with Citations</h3>
+            <span class="status-tag">✦ 100% Offline · Doc/ Grounded</span>
+            <h3>Ask KJSIT AI-DS Docs<br />with Line Citations</h3>
             <button id="btn-start-chat" class="btn-pill-white" type="button">Start chat</button>
           </div>
         </div>
 
+        <!-- Tactile Glossy Orb Action Stack -->
+        <div class="button-stack" aria-label="Quick assistant actions">
+          <div class="btn-wrapper">
+            <button id="btn-orb-create" class="orb-btn btn-teal" type="button" aria-label="New Ask">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+              </svg>
+            </button>
+            <span class="btn-label">New Ask</span>
+          </div>
+
+          <div class="btn-wrapper">
+            <button id="btn-orb-reload" class="orb-btn btn-silver" type="button" aria-label="Reload Doc folder">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 L17 7 M17 7 L9 7 M17 7 L17 15"></path>
+              </svg>
+            </button>
+            <span class="btn-label" id="reload-status-label">Reload Doc/</span>
+          </div>
+
+          <div class="btn-wrapper">
+            <button id="btn-orb-approve" class="orb-btn btn-mauve" type="button" aria-label="Approval Queue">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 13 L10 17.5 L19 7"></path>
+              </svg>
+            </button>
+            <span class="btn-label">Approve</span>
+          </div>
+        </div>
+
         <div class="quick-grid" aria-label="Quick topic prompts">
-          <button class="quick-card" type="button" data-prompt="What is the minimum attendance required and what is the medical condonation limit?">
-            <span class="quick-icon tile-violet">📋</span>
+          <button class="quick-card" type="button" data-prompt="What is the homeroom, lab batches, and Mini-Project team size for SY AI-DS Division A?">
+            <span class="quick-icon tile-violet">📘</span>
+            <span class="quick-label">SY AI-DS A</span>
+            <span class="quick-hint">Batches &amp; Mini-Project</span>
+          </button>
+          <button class="quick-card" type="button" data-prompt="What is the minimum CGPA for TY AI-DS Division A Honors track and Mini-Project team size?">
+            <span class="quick-icon tile-indigo">🎓</span>
+            <span class="quick-label">TY AI-DS A</span>
+            <span class="quick-hint">Honors &amp; Sem 5/6</span>
+          </button>
+          <button class="quick-card" type="button" data-prompt="What is the minimum attendance required and medical condonation limit?">
+            <span class="quick-icon tile-mint">📋</span>
             <span class="quick-label">Attendance</span>
             <span class="quick-hint">75% &amp; medical rules</span>
           </button>
-          <button class="quick-card" type="button" data-prompt="What are the Major Project team size and plagiarism limit rules?">
-            <span class="quick-icon tile-indigo">🎓</span>
-            <span class="quick-label">Projects</span>
-            <span class="quick-hint">Teams, NOC &amp; viva</span>
-          </button>
-          <button class="quick-card" type="button" data-prompt="What are the IT lab timings and AI GPU workstation booking rules?">
+          <button class="quick-card" type="button" data-prompt="What are the AI-DS lab timings and Room 508 GPU workstation booking rules?">
             <span class="quick-icon tile-peach">🖥️</span>
             <span class="quick-label">Labs &amp; GPU</span>
             <span class="quick-hint">Hours &amp; 48h booking</span>
-          </button>
-          <button class="quick-card" type="button" data-prompt="When are IA1, IA2, and End-Semester Theory Exams in Odd Semester 2026?">
-            <span class="quick-icon tile-mint">📅</span>
-            <span class="quick-label">Calendar</span>
-            <span class="quick-hint">IA1, IA2 &amp; ESE dates</span>
           </button>
           <button class="quick-card" type="button" data-prompt="What is the KJSIT Sion hostel fee?">
             <span class="quick-icon tile-rose">🛡️</span>
             <span class="quick-label">Refusal Test</span>
             <span class="quick-hint">Out-of-scope trap</span>
           </button>
-          <button class="quick-card" type="button" data-prompt="My name is Aarav Mehta, email aarav@example.edu and phone 9876543210, what are the department office hours?">
+          <button class="quick-card" type="button" data-prompt="My name is Aarav Mehta, email aarav@example.edu and phone 9876543210, what are the AI-DS department office hours?">
             <span class="quick-icon tile-sky">🔒</span>
             <span class="quick-label">PII Guard</span>
             <span class="quick-hint">Auto-redacts PII</span>
@@ -121,12 +155,12 @@
         </div>
       </section>
 
-      <!-- 3. CHAT VIEW (Right reference screen) -->
+      <!-- 3. CHAT VIEW -->
       <section id="view-chat" class="view">
         <header class="chat-header">
           <button id="btn-chat-back" class="icon-circle-btn" type="button" aria-label="Back to Home">←</button>
           <div class="chat-title-wrap">
-            <h2>Campus FAQ</h2>
+            <h2>VeriDesk Chat</h2>
             <span class="chat-sub">Offline BM25 · Strict Refusal</span>
           </div>
           <button id="btn-bookmark-queue" class="bookmark-btn" type="button" title="Human Approval Queue">
@@ -145,9 +179,9 @@
               </svg>
             </div>
             <div class="assistant-content">
-              <div class="msg-meta">KJSIT FAQ Assistant · Ready</div>
+              <div class="msg-meta">VeriDesk Assistant · Ready</div>
               <div class="assistant-bubble">
-                Ask me about IT department office hours, attendance, IA/ESE exams, projects, internship NOC, labs, or Odd Sem 2026 dates. If it isn’t in the docs, I’ll say <strong>“I don’t know.”</strong>
+                Ask me about KJSIT AI-DS office records, <code>SY_AI-DS_A</code>, <code>TY_AI-DS_A</code>, <code>SY_COMPS_B</code>, attendance, exams, internships, GPU labs, hackathons, or Odd Sem 2026 dates. If it isn’t in <code>Doc/</code>, I’ll say <strong>“I don’t know.”</strong>
               </div>
             </div>
           </div>
@@ -157,7 +191,7 @@
           <input
             id="chat-input"
             type="text"
-            placeholder="Ask a KJSIT IT question..."
+            placeholder="Ask a KJSIT AI-DS question..."
             autocomplete="off"
             required
           />
@@ -179,7 +213,7 @@
 
         <div class="reviewer-card">
           <label for="reviewer-name">Reviewer Name</label>
-          <input id="reviewer-name" type="text" value="IT Faculty Reviewer" placeholder="Enter reviewer name" />
+          <input id="reviewer-name" type="text" value="AI-DS Faculty Reviewer" placeholder="Enter reviewer name" />
         </div>
 
         <div class="section-row">
@@ -199,7 +233,7 @@
       <section id="view-eval" class="view">
         <header class="subpage-header">
           <div>
-            <h2>30-Question Eval</h2>
+            <h2>45-Question Eval</h2>
             <p>Evidence of checking: grounded accuracy, refusal &amp; PII guardrails.</p>
           </div>
           <button id="btn-refresh-eval" class="chip" type="button">Reload</button>
@@ -208,7 +242,7 @@
         <div id="eval-kpi-grid" class="kpi-grid"></div>
 
         <div class="chip-row" role="tablist" aria-label="Filter evaluation rows">
-          <button class="chip eval-chip active" type="button" data-eval-filter="all">All (30)</button>
+          <button class="chip eval-chip active" type="button" data-eval-filter="all">All (45)</button>
           <button class="chip eval-chip" type="button" data-eval-filter="pass">Passed</button>
           <button class="chip eval-chip" type="button" data-eval-filter="fail">Failed</button>
         </div>
@@ -216,19 +250,27 @@
         <div id="eval-results-list" class="stack-list"></div>
       </section>
 
-      <!-- DOCS INSPECTOR MODAL -->
+      <!-- DOCS & RULES INSPECTOR MODAL -->
       <div id="docs-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Indexed Department Documents">
         <div class="modal-card">
           <div class="modal-head">
-            <h3>Defined Department Docs</h3>
+            <h3>Defined <code>Doc/</code> Knowledge Base</h3>
             <button id="btn-close-docs" class="icon-circle-btn" type="button">✕</button>
           </div>
-          <p class="modal-sub">The agent only answers from these local Markdown files and refuses anything outside them.</p>
+          <p class="modal-sub">
+            VeriDesk indexes every normal <code>.md</code> file in <code>Doc/</code> and ignores files starting with <code>_</code>.
+          </p>
+          <div class="modal-actions-row">
+            <button id="btn-toggle-rules" class="chip active" type="button">Indexed Files (10)</button>
+            <button id="btn-show-rules" class="chip" type="button">Rules for Adding Data</button>
+            <button id="btn-modal-reload" class="chip" type="button">Reload Doc/</button>
+          </div>
           <ul id="docs-file-list" class="docs-list"></ul>
+          <pre id="rules-preview" class="rules-pre hidden"></pre>
         </div>
       </div>
 
-      <!-- FLOATING BOTTOM NAVIGATION DOCK (hidden on Welcome screen) -->
+      <!-- FLOATING BOTTOM NAVIGATION DOCK -->
       <nav id="bottom-dock" class="bottom-dock hidden" aria-label="Primary navigation">
         <button class="dock-item active" type="button" data-nav="home">
           <span class="dock-glyph">⌂</span>
@@ -238,7 +280,7 @@
           <span class="dock-glyph">💬</span>
           <span>Chat</span>
         </button>
-        <button class="dock-orb-btn" type="button" data-nav="chat" title="Ask Campus FAQ">
+        <button class="dock-orb-btn" type="button" data-nav="chat" title="Ask VeriDesk">
           <span class="orb orb-dock">
             <span class="orb-sheen"></span>
             <svg class="orb-eyes" viewBox="0 0 64 28" fill="none">

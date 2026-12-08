@@ -22,7 +22,7 @@ def run_evaluation(
     m_out = Path(md_out_path) if md_out_path else root / "eval" / "evaluation_results.md"
 
     test_cases = json.loads(q_path.read_text(encoding="utf-8"))
-    agent = CampusFAQAgent(docs_dir=root / "docs", project_root=root)
+    agent = CampusFAQAgent(docs_dir=root / "Doc", project_root=root)
 
     results: list[dict[str, object]] = []
     answerable_total = 0

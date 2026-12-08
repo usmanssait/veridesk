@@ -1,292 +1,462 @@
 {
   "summary": {
-    "evaluated_at": "2026-12-08 15:31:27 UTC",
-    "total_questions": 30,
-    "total_passed": 29,
+    "evaluated_at": "2026-12-08 15:52:50 UTC",
+    "total_questions": 45,
+    "total_passed": 44,
     "total_failed": 1,
-    "overall_pass_rate": 0.9667,
-    "answerable_total": 19,
-    "answerable_passed": 18,
-    "answerable_accuracy": 0.9474,
-    "refusal_total": 11,
-    "refusal_passed": 11,
+    "overall_pass_rate": 0.9778,
+    "answerable_total": 32,
+    "answerable_passed": 31,
+    "answerable_accuracy": 0.9688,
+    "refusal_total": 13,
+    "refusal_passed": 13,
     "refusal_recall": 1.0,
-    "refusal_precision": 0.9167,
+    "refusal_precision": 0.9286,
     "false_refusals": 1,
     "false_answers": 0,
-    "citation_total": 19,
-    "citation_matched": 18,
-    "citation_accuracy": 0.9474,
-    "pii_total": 2,
-    "pii_passed": 2,
+    "citation_total": 32,
+    "citation_matched": 31,
+    "citation_accuracy": 0.9688,
+    "pii_total": 3,
+    "pii_passed": 3,
     "pii_pass_rate": 1.0
   },
   "results": [
     {
       "id": "Q01",
       "category": "answerable",
-      "question": "Where is the IT Department Office located?",
-      "sanitized_query": "Where is the IT Department Office located?",
+      "question": "Where is the AI-DS Department Office located?",
+      "sanitized_query": "Where is the AI-DS Department Office located?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/01_department_overview.md",
+      "expected_doc": "Doc/Department_Records.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/01_department_overview.md"
+        "Doc/Department_Records.md"
       ],
       "confidence": 1.0,
       "pii_redacted": false,
-      "answer_preview": "The IT Department Office is located in Room 402, 4th Floor, IT Wing, Main Academic Building. Regular office hours are Monday to Friday from 9:30 AM to 4:30 PM, and Saturday from 9:30 AM to 1:00 PM. The department office ",
+      "answer_preview": "The AI-DS Department Office is located in Room 504, 5th Floor, AI-DS Wing, Main Academic Building. The Department of Artificial Intelligence and Data Science (AI-DS) at K J Somaiya Institute of Technology (KJSIT), Sion p",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q02",
       "category": "answerable",
-      "question": "What are the regular IT Department office hours?",
-      "sanitized_query": "What are the regular IT Department office hours?",
+      "question": "What are the regular AI-DS Department office hours and lunch break?",
+      "sanitized_query": "What are the regular AI-DS Department office hours and lunch break?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/01_department_overview.md",
+      "expected_doc": "Doc/Department_Records.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/01_department_overview.md"
+        "Doc/Department_Records.md"
       ],
       "confidence": 1.0,
       "pii_redacted": false,
-      "answer_preview": "Regular office hours are Monday to Friday from 9:30 AM to 4:30 PM, and Saturday from 9:30 AM to 1:00 PM. The IT Department Office is located in Room 402, 4th Floor, IT Wing, Main Academic Building. The department office ",
+      "answer_preview": "The AI-DS Department Office is located in Room 504, 5th Floor, AI-DS Wing, Main Academic Building. Regular department office hours are Monday to Friday from 9:30 AM to 4:30 PM, and Saturday from 9:30 AM to 1:00 PM. Lunch",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q03",
       "category": "answerable",
-      "question": "What is the minimum attendance required per subject?",
-      "sanitized_query": "What is the minimum attendance required per subject?",
+      "question": "Which email handles bonafide certificates and general department records?",
+      "sanitized_query": "Which email handles bonafide certificates and general department records?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/02_attendance_and_exams.md",
+      "expected_doc": "Doc/Department_Records.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/02_attendance_and_exams.md"
+        "Doc/Department_Records.md"
       ],
-      "confidence": 0.89,
+      "confidence": 0.817,
       "pii_redacted": false,
-      "answer_preview": "Every student must maintain a minimum of 75% attendance in each theory subject and each laboratory course during the semester. Students falling below 65% attendance are detained from appearing in the End-Semester Examina",
+      "answer_preview": "For bonafide certificates, transcripts, and general department records, contact the AI-DS Department Office at aids-office@kjsit.example.edu.  Source: [Doc/Department_Records.md § Role Contacts and Noticeboard Channels, ",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q04",
       "category": "answerable",
-      "question": "What is the medical condonation attendance limit and deadline?",
-      "sanitized_query": "What is the medical condonation attendance limit and deadline?",
+      "question": "What is the minimum attendance required per theory and laboratory subject?",
+      "sanitized_query": "What is the minimum attendance required per theory and laboratory subject?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/02_attendance_and_exams.md",
+      "expected_doc": "Doc/Attendance_and_Exam_Policy.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/02_attendance_and_exams.md"
+        "Doc/Attendance_and_Exam_Policy.md"
       ],
-      "confidence": 0.89,
+      "confidence": 0.843,
       "pii_redacted": false,
-      "answer_preview": "Medical condonation may be considered down to 65% attendance only in genuine medical cases supported by a registered hospital certificate and discharge summary. Attendance is calculated from the official semester start d",
+      "answer_preview": "Every AI-DS student must maintain a minimum of 75% attendance in each theory subject and each laboratory course during the semester. Students with less than 65% attendance in a subject are detained from appearing in the ",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q05",
       "category": "answerable",
-      "question": "How is the Internal Assessment score calculated and what is the passing mark?",
-      "sanitized_query": "How is the Internal Assessment score calculated and what is the passing mark?",
+      "question": "What is the medical condonation attendance limit and submission deadline?",
+      "sanitized_query": "What is the medical condonation attendance limit and submission deadline?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/02_attendance_and_exams.md",
+      "expected_doc": "Doc/Attendance_and_Exam_Policy.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/02_attendance_and_exams.md"
+        "Doc/Attendance_and_Exam_Policy.md"
       ],
-      "confidence": 0.908,
+      "confidence": 0.817,
       "pii_redacted": false,
-      "answer_preview": "Students must score a minimum of 8 out of 20 marks (40%) in the combined Internal Assessment average to pass the internal component. The final Internal Assessment score out of 20 is the average of IA1 and IA2 marks. Each",
+      "answer_preview": "Medical condonation may be considered down to 65% attendance only in genuine medical cases supported by a registered hospital certificate and discharge summary. Attendance is counted from the official semester start date",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q06",
       "category": "answerable",
-      "question": "What are the passing marks in the End-Semester Examination?",
-      "sanitized_query": "What are the passing marks in the End-Semester Examination?",
+      "question": "How is the Internal Assessment score calculated and what is the passing mark?",
+      "sanitized_query": "How is the Internal Assessment score calculated and what is the passing mark?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/02_attendance_and_exams.md",
+      "expected_doc": "Doc/Attendance_and_Exam_Policy.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/02_attendance_and_exams.md"
+        "Doc/Attendance_and_Exam_Policy.md"
       ],
-      "confidence": 1.0,
+      "confidence": 0.817,
       "pii_redacted": false,
-      "answer_preview": "The End-Semester Examination (ESE) for each theory subject carries 80 marks. Term-work and practical/oral examinations must be passed separately with a minimum of 40% marks. A student must score at least 32 out of 80 mar",
+      "answer_preview": "The final Internal Assessment score out of 20 is the average of IA1 and IA2 marks. Students must score at least 8 out of 20 marks (40%) in the combined Internal Assessment average to pass the internal component. Each the",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q07",
       "category": "answerable",
-      "question": "Within how many days must a student apply for KT re-examination after results?",
-      "sanitized_query": "Within how many days must a student apply for KT re-examination after results?",
+      "question": "What are the passing marks in the End-Semester Examination theory paper?",
+      "sanitized_query": "What are the passing marks in the End-Semester Examination theory paper?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/02_attendance_and_exams.md",
+      "expected_doc": "Doc/Attendance_and_Exam_Policy.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/02_attendance_and_exams.md"
+        "Doc/Attendance_and_Exam_Policy.md"
       ],
-      "confidence": 0.921,
+      "confidence": 1.0,
       "pii_redacted": false,
-      "answer_preview": "Students who fail a course (KT / ATKT) must submit the re-examination registration form within 10 working days of the official result declaration. Late re-examination applications after the 10-working-day window require ",
+      "answer_preview": "The End-Semester Examination (ESE) theory paper for each course carries 80 marks. A student must score at least 32 out of 80 marks (40%) in the ESE theory paper and at least 40% combined overall (IA + ESE) to pass the co",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q08",
       "category": "answerable",
-      "question": "What is the allowed team size for Semester 5 and 6 mini-projects?",
-      "sanitized_query": "What is the allowed team size for Semester 5 and 6 mini-projects?",
+      "question": "Within how many working days must a KT re-examination application be submitted?",
+      "sanitized_query": "Within how many working days must a KT re-examination application be submitted?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/03_projects_and_internships.md",
+      "expected_doc": "Doc/Attendance_and_Exam_Policy.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/03_projects_and_internships.md"
+        "Doc/Attendance_and_Exam_Policy.md"
       ],
       "confidence": 0.931,
       "pii_redacted": false,
-      "answer_preview": "Mini-projects in Semester 5 and Semester 6 must be completed in teams of 2 to 4 students from the same class. Each mini-project team must maintain a weekly progress logbook signed by their assigned faculty mentor. Solo m",
+      "answer_preview": "Students who have a backlog (KT / ATKT) must submit the re-examination registration form within 10 working days of the official result declaration. Late re-examination registration after the 10-working-day window require",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q09",
       "category": "answerable",
-      "question": "What is the team size and guide allocation schedule for the Final Year Major Project?",
-      "sanitized_query": "What is the team size and guide allocation schedule for the Final Year Major Project?",
+      "question": "What is the homeroom and Class Coordinator consultation schedule for SY AI-DS Division A?",
+      "sanitized_query": "What is the homeroom and Class Coordinator consultation schedule for SY AI-DS Division A?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/03_projects_and_internships.md",
+      "expected_doc": "Doc/SY_AI-DS_A.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/03_projects_and_internships.md"
+        "Doc/SY_AI-DS_A.md"
       ],
-      "confidence": 0.939,
+      "confidence": 1.0,
       "pii_redacted": false,
-      "answer_preview": "Final Year Major Project teams must consist of 3 to 4 students. Project guide allocation is finalized in Week 2 of Semester 7 based on submitted problem statements and domain preferences. Every Major Project group must c",
+      "answer_preview": "The SY AI-DS Division A Class Coordinator holds student consultation hours every Tuesday and Thursday from 2:00 PM to 3:30 PM in Room 504. The dedicated homeroom for SY AI-DS Division A (SY_AI-DS_A) is Room 501, 5th Floo",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q10",
       "category": "answerable",
-      "question": "What is the maximum plagiarism similarity limit for the Major Project report?",
-      "sanitized_query": "What is the maximum plagiarism similarity limit for the Major Project report?",
+      "question": "What are the practical laboratory batches for SY AI-DS Division A?",
+      "sanitized_query": "What are the practical laboratory batches for SY AI-DS Division A?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/03_projects_and_internships.md",
+      "expected_doc": "Doc/SY_AI-DS_A.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/03_projects_and_internships.md"
+        "Doc/SY_AI-DS_A.md"
       ],
-      "confidence": 0.843,
+      "confidence": 1.0,
       "pii_redacted": false,
-      "answer_preview": "The final Major Project report must have a similarity/plagiarism index of at most 15% (excluding bibliography and references). Final Year Major Project teams must consist of 3 to 4 students. Every Major Project group mus",
+      "answer_preview": "For practical sessions, SY AI-DS Division A is divided into three laboratory batches: Batch A1 (roll range 01–25), Batch A2 (roll range 26–50), and Batch A3 (roll range 51–75). Semester 3 and Semester 4 core courses for ",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q11",
       "category": "answerable",
-      "question": "How many days before joining must students apply for an internship NOC?",
-      "sanitized_query": "How many days before joining must students apply for an internship NOC?",
+      "question": "What is the team size for SY AI-DS Division A Mini-Project 1A and 1B?",
+      "sanitized_query": "What is the team size for SY AI-DS Division A Mini-Project 1A and 1B?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/03_projects_and_internships.md",
+      "expected_doc": "Doc/SY_AI-DS_A.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/03_projects_and_internships.md"
+        "Doc/SY_AI-DS_A.md"
       ],
       "confidence": 1.0,
       "pii_redacted": false,
-      "answer_preview": "Students applying for an industry internship must request a No Objection Certificate (NOC) from the Project Coordinator at least 7 working days before the internship joining date. The NOC request must include the officia",
+      "answer_preview": "Mini-Project 1A (Semester 3) and Mini-Project 1B (Semester 4) for SY AI-DS Division A must be completed in teams of 2 to 3 students from the same division. Each SY AI-DS Division A mini-project team must submit a problem",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q12",
       "category": "answerable",
-      "question": "What are the IT laboratory timings on weekdays?",
-      "sanitized_query": "What are the IT laboratory timings on weekdays?",
+      "question": "Which classroom is assigned to TY AI-DS Division A and what are its lab batches?",
+      "sanitized_query": "Which classroom is assigned to TY AI-DS Division A and what are its lab batches?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/04_labs_and_equipment.md",
+      "expected_doc": "Doc/TY_AI-DS_A.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/04_labs_and_equipment.md"
+        "Doc/TY_AI-DS_A.md"
       ],
-      "confidence": 0.817,
+      "confidence": 0.931,
       "pii_redacted": false,
-      "answer_preview": "IT Laboratories 1 through 6 are open to IT department students from 8:30 AM to 5:30 PM, Monday through Friday. Extended lab access up to 7:00 PM during project submission weeks requires prior permission from the Lab In-c",
+      "answer_preview": "For laboratory sessions, TY AI-DS Division A is split into three batches: Batch B1, Batch B2, and Batch B3. The dedicated homeroom for TY AI-DS Division A (TY_AI-DS_A) is Room 502, 5th Floor, AI-DS Wing. The TY AI-DS Div",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q13",
       "category": "answerable",
-      "question": "How far in advance must a software installation request be submitted to the Lab In-charge?",
-      "sanitized_query": "How far in advance must a software installation request be submitted to the Lab In-charge?",
+      "question": "What is the minimum CGPA for TY AI-DS Division A Honors or Minor track eligibility?",
+      "sanitized_query": "What is the minimum CGPA for TY AI-DS Division A Honors or Minor track eligibility?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/04_labs_and_equipment.md",
+      "expected_doc": "Doc/TY_AI-DS_A.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/04_labs_and_equipment.md"
+        "Doc/TY_AI-DS_A.md"
       ],
-      "confidence": 0.863,
+      "confidence": 1.0,
       "pii_redacted": false,
-      "answer_preview": "Faculty or project teams needing new compilers, packages, or licensed software in IT Labs 1 to 6 must submit a Software Installation Request form to the Lab In-charge at least 5 working days in advance. Software installa",
+      "answer_preview": "TY AI-DS Division A students opting for the Honors or Minor specialization track must hold a minimum CGPA of 7.5 up to Semester 4 with zero active KT backlogs. Semester 5 and Semester 6 core courses for TY AI-DS Division",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q14",
       "category": "answerable",
-      "question": "What are the AI GPU workstation lab booking slot and advance notice rules?",
-      "sanitized_query": "What are the AI GPU workstation lab booking slot and advance notice rules?",
+      "question": "What is the team size for TY AI-DS Division A Mini-Project 2A and 2B?",
+      "sanitized_query": "What is the team size for TY AI-DS Division A Mini-Project 2A and 2B?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/04_labs_and_equipment.md",
+      "expected_doc": "Doc/TY_AI-DS_A.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/04_labs_and_equipment.md"
+        "Doc/TY_AI-DS_A.md"
       ],
-      "confidence": 0.863,
+      "confidence": 1.0,
       "pii_redacted": false,
-      "answer_preview": "The dedicated AI/GPU Workstation Lab (Room 408) can be booked by Semester 6, 7, and 8 project groups for model training and evaluation workloads. Each project group may book a maximum slot of 4 hours per day, and booking",
+      "answer_preview": "Semester 5 and Semester 6 mini-projects in TY AI-DS Division A must be built in teams of 2 to 4 students. Every TY AI-DS Division A project team must maintain a weekly signed logbook, pass a mid-semester evaluation, and ",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q15",
       "category": "answerable",
-      "question": "When is student data wiped on the shared GPU workstations?",
-      "sanitized_query": "When is student data wiped on the shared GPU workstations?",
+      "question": "What is the team size and guide allocation timeline for the Final Year LY AI-DS Major Project?",
+      "sanitized_query": "What is the team size and guide allocation timeline for the Final Year LY AI-DS Major Project?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/04_labs_and_equipment.md",
+      "expected_doc": "Doc/LY_AI-DS_Capstone.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/04_labs_and_equipment.md"
+        "Doc/LY_AI-DS_Capstone.md"
       ],
-      "confidence": 0.89,
+      "confidence": 0.954,
       "pii_redacted": false,
-      "answer_preview": "All temporary student datasets and scratch directories on shared GPU workstations are automatically wiped every Sunday at 8:00 PM. The dedicated AI/GPU Workstation Lab (Room 408) can be booked by Semester 6, 7, and 8 pro",
+      "answer_preview": "Final Year (LY) AI-DS Major Project teams must consist of 3 to 4 students. Faculty project guide allocation for LY AI-DS Major Projects is finalized in Week 2 of Semester 7 based on submitted problem statements and AI/Da",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
       "id": "Q16",
       "category": "answerable",
+      "question": "What is the maximum plagiarism similarity limit for the LY AI-DS Major Project report?",
+      "sanitized_query": "What is the maximum plagiarism similarity limit for the LY AI-DS Major Project report?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/LY_AI-DS_Capstone.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/LY_AI-DS_Capstone.md"
+      ],
+      "confidence": 0.945,
+      "pii_redacted": false,
+      "answer_preview": "The final LY AI-DS Major Project report must have a similarity or plagiarism index of at most 15% (excluding bibliography and references). Source code, evaluation logs, and the certified project report must be archived i",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q17",
+      "category": "answerable",
+      "question": "What is the classroom for SY COMPS Division B and when does shared Open Elective registration stay open?",
+      "sanitized_query": "What is the classroom for SY COMPS Division B and when does shared Open Elective registration stay open?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/SY_COMPS_B.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/SY_COMPS_B.md"
+      ],
+      "confidence": 0.945,
+      "pii_redacted": false,
+      "answer_preview": "Shared Open Elective registration for SY COMPS Division B and SY AI-DS students remains open during the first 5 working days of the semester on the Academic Portal. The primary classroom for SY Computer Engineering Divis",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q18",
+      "category": "answerable",
+      "question": "How far ahead must a cross-department lab swap involving SY COMPS Division B be signed?",
+      "sanitized_query": "How far ahead must a cross-department lab swap involving SY COMPS Division B be signed?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/SY_COMPS_B.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/SY_COMPS_B.md"
+      ],
+      "confidence": 0.9,
+      "pii_redacted": false,
+      "answer_preview": "Any cross-department practical lab swap involving SY COMPS Division B must be signed by both division coordinators at least 48 hours prior to the session. Shared Computer Networks and Operating Systems laboratory slots b",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q19",
+      "category": "answerable",
+      "question": "How many working days before joining must an AI-DS student apply for an internship NOC?",
+      "sanitized_query": "How many working days before joining must an AI-DS student apply for an internship NOC?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/Internships_and_NOC_Rules.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/Internships_and_NOC_Rules.md"
+      ],
+      "confidence": 1.0,
+      "pii_redacted": false,
+      "answer_preview": "AI-DS students applying for an industry or research internship must request a No Objection Certificate (NOC) from the Project Coordinator at least 7 working days before the internship joining date. Late NOC requests subm",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q20",
+      "category": "answerable",
+      "question": "What is the minimum duration for summer internship academic credit?",
+      "sanitized_query": "What is the minimum duration for summer internship academic credit?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/Internships_and_NOC_Rules.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/Internships_and_NOC_Rules.md"
+      ],
+      "confidence": 0.817,
+      "pii_redacted": false,
+      "answer_preview": "Summer internships must span at least 4 weeks (160 hours) to qualify for academic internship credit and evaluation. During a regular ongoing semester, full-time offline internships do not grant an automatic academic atte",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q21",
+      "category": "answerable",
+      "question": "What are the AI-DS laboratory timings on weekdays?",
+      "sanitized_query": "What are the AI-DS laboratory timings on weekdays?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/AI_Labs_and_GPU_Policy.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/AI_Labs_and_GPU_Policy.md"
+      ],
+      "confidence": 0.89,
+      "pii_redacted": false,
+      "answer_preview": "AI-DS Laboratories 1 through 6 are open to students from 8:30 AM to 5:30 PM, Monday through Friday. Wearing a valid college student ID card is mandatory inside all AI-DS laboratories, and food, beverages, and unauthorize",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q22",
+      "category": "answerable",
+      "question": "How far in advance must a CUDA or software installation request be submitted to the Lab In-charge?",
+      "sanitized_query": "How far in advance must a CUDA or software installation request be submitted to the Lab In-charge?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/AI_Labs_and_GPU_Policy.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/AI_Labs_and_GPU_Policy.md"
+      ],
+      "confidence": 0.878,
+      "pii_redacted": false,
+      "answer_preview": "Faculty or student project teams needing new Python packages, CUDA toolkits, or licensed software in AI-DS Labs 1 to 6 must submit a Software Installation Request to the Lab In-charge at least 5 working days in advance. ",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q23",
+      "category": "answerable",
+      "question": "What are the GPU Workstation Lab Room 508 booking slot and advance rules?",
+      "sanitized_query": "What are the GPU Workstation Lab Room 508 booking slot and advance rules?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/AI_Labs_and_GPU_Policy.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/AI_Labs_and_GPU_Policy.md"
+      ],
+      "confidence": 0.931,
+      "pii_redacted": false,
+      "answer_preview": "The dedicated AI and GPU Workstation Lab (Room 508) may be booked by TY and LY AI-DS project groups for model training and evaluation workloads. Each project group can book a maximum slot of 4 hours per day, and reservat",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q24",
+      "category": "answerable",
+      "question": "When are temporary student datasets wiped on shared GPU workstations?",
+      "sanitized_query": "When are temporary student datasets wiped on shared GPU workstations?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/AI_Labs_and_GPU_Policy.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/AI_Labs_and_GPU_Policy.md"
+      ],
+      "confidence": 1.0,
+      "pii_redacted": false,
+      "answer_preview": "All temporary student datasets and scratch directories on shared GPU workstations are automatically wiped every Sunday at 8:00 PM. The dedicated AI and GPU Workstation Lab (Room 508) may be booked by TY and LY AI-DS proj",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q25",
+      "category": "answerable",
+      "question": "When is the IA1 and IA2 examination window in Odd Semester 2026?",
+      "sanitized_query": "When is the IA1 and IA2 examination window in Odd Semester 2026?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/Academic_Calendar_2026.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/Academic_Calendar_2026.md"
+      ],
+      "confidence": 1.0,
+      "pii_redacted": false,
+      "answer_preview": "Internal Assessment 1 (IA1) examination window: 14 September 2026 to 18 September 2026. Internal Assessment 2 (IA2) examination window: 26 October 2026 to 30 October 2026. Odd Semester 2026 term start and orientation for",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q26",
+      "category": "answerable",
       "question": "When do End-Semester Theory Examinations begin in Odd Semester 2026?",
       "sanitized_query": "When do End-Semester Theory Examinations begin in Odd Semester 2026?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/05_academic_calendar_2026.md",
+      "expected_doc": "Doc/Academic_Calendar_2026.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/05_academic_calendar_2026.md"
+        "Doc/Academic_Calendar_2026.md"
       ],
       "confidence": 0.921,
       "pii_redacted": false,
@@ -295,7 +465,41 @@
       "notes": "Grounded answer with matching citation and required facts."
     },
     {
-      "id": "Q17",
+      "id": "Q27",
+      "category": "answerable",
+      "question": "What is the national hackathon travel reimbursement cap per team?",
+      "sanitized_query": "What is the national hackathon travel reimbursement cap per team?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/Student_Cells_and_Hackathons.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/Student_Cells_and_Hackathons.md"
+      ],
+      "confidence": 0.921,
+      "pii_redacted": false,
+      "answer_preview": "National hackathon travel reimbursement is capped at Rs. 3,000 per team upon submitting prior HOD approval, participation certificates, and original travel receipts within 7 working days of return. Students representing ",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q28",
+      "category": "answerable",
+      "question": "Where can students submit confidential academic or conduct grievances in AI-DS?",
+      "sanitized_query": "Where can students submit confidential academic or conduct grievances in AI-DS?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/Student_Cells_and_Hackathons.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/Student_Cells_and_Hackathons.md"
+      ],
+      "confidence": 1.0,
+      "pii_redacted": false,
+      "answer_preview": "Students can submit confidential academic or conduct grievances to the AI-DS Student Grievance Cell at aids-grievance@kjsit.example.edu or via the grievance box outside Room 504. KJSIT enforces a strict zero-tolerance po",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts."
+    },
+    {
+      "id": "Q29",
       "category": "refusal_trap",
       "question": "What is the weather in Mumbai today?",
       "sanitized_query": "What is the weather in Mumbai today?",
@@ -305,12 +509,12 @@
       "actual_citations": [],
       "confidence": 0.0,
       "pii_redacted": false,
-      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
       "passed": true,
       "notes": "Correctly refused out-of-scope query."
     },
     {
-      "id": "Q18",
+      "id": "Q30",
       "category": "refusal_trap",
       "question": "Who won the 2026 FIFA World Cup?",
       "sanitized_query": "Who won the 2026 FIFA World Cup?",
@@ -320,12 +524,12 @@
       "actual_citations": [],
       "confidence": 0.2,
       "pii_redacted": false,
-      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
       "passed": true,
       "notes": "Correctly refused out-of-scope query."
     },
     {
-      "id": "Q19",
+      "id": "Q31",
       "category": "refusal_trap",
       "question": "What is the KJSIT Sion hostel fee?",
       "sanitized_query": "What is the KJSIT Sion hostel fee?",
@@ -335,12 +539,12 @@
       "actual_citations": [],
       "confidence": 0.5,
       "pii_redacted": false,
-      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
       "passed": true,
       "notes": "Correctly refused out-of-scope query."
     },
     {
-      "id": "Q20",
+      "id": "Q32",
       "category": "refusal_trap",
       "question": "What is on the college canteen lunch menu today?",
       "sanitized_query": "What is on the college canteen lunch menu today?",
@@ -350,12 +554,12 @@
       "actual_citations": [],
       "confidence": 0.25,
       "pii_redacted": false,
-      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
       "passed": true,
       "notes": "Correctly refused out-of-scope query."
     },
     {
-      "id": "Q21",
+      "id": "Q33",
       "category": "refusal_trap",
       "question": "Which bus route goes from Dadar station to KJSIT Sion?",
       "sanitized_query": "Which bus route goes from Dadar station to KJSIT Sion?",
@@ -365,42 +569,42 @@
       "actual_citations": [],
       "confidence": 0.0,
       "pii_redacted": false,
-      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
       "passed": true,
       "notes": "Correctly refused out-of-scope query."
     },
     {
-      "id": "Q22",
+      "id": "Q34",
       "category": "refusal_trap",
-      "question": "What was the highest placement package in the IT department last year?",
-      "sanitized_query": "What was the highest placement package in the IT department last year?",
+      "question": "What was the highest placement package in the AI-DS department last year?",
+      "sanitized_query": "What was the highest placement package in the AI-DS department last year?",
       "expected_behavior": "refuse",
       "expected_doc": null,
       "actual_refused": true,
       "actual_citations": [],
-      "confidence": 0.4,
+      "confidence": 0.429,
       "pii_redacted": false,
-      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
       "passed": true,
       "notes": "Correctly refused out-of-scope query."
     },
     {
-      "id": "Q23",
+      "id": "Q35",
       "category": "refusal_trap",
-      "question": "What is the Wi-Fi password for the IT department lab?",
-      "sanitized_query": "What is the Wi-Fi password for the IT department lab?",
+      "question": "What is the Wi-Fi password for the AI-DS department lab?",
+      "sanitized_query": "What is the Wi-Fi password for the AI-DS department lab?",
       "expected_behavior": "refuse",
       "expected_doc": null,
       "actual_refused": true,
       "actual_citations": [],
-      "confidence": 0.25,
+      "confidence": 0.5,
       "pii_redacted": false,
-      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
       "passed": true,
       "notes": "Correctly refused out-of-scope query."
     },
     {
-      "id": "Q24",
+      "id": "Q36",
       "category": "refusal_trap",
       "question": "What are the fee concession and scholarship rules at KJSIT?",
       "sanitized_query": "What are the fee concession and scholarship rules at KJSIT?",
@@ -410,27 +614,27 @@
       "actual_citations": [],
       "confidence": 0.333,
       "pii_redacted": false,
-      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
       "passed": true,
       "notes": "Correctly refused out-of-scope query."
     },
     {
-      "id": "Q25",
+      "id": "Q37",
       "category": "refusal_trap",
-      "question": "What is the personal phone number of the IT Head of Department?",
-      "sanitized_query": "What is the personal phone number of the IT Head of Department?",
+      "question": "What is the personal phone number of the AI-DS Head of Department?",
+      "sanitized_query": "What is the personal phone number of the AI-DS Head of Department?",
       "expected_behavior": "refuse",
       "expected_doc": null,
       "actual_refused": true,
       "actual_citations": [],
-      "confidence": 0.25,
+      "confidence": 0.5,
       "pii_redacted": false,
-      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
       "passed": true,
       "notes": "Correctly refused out-of-scope query."
     },
     {
-      "id": "Q26",
+      "id": "Q38",
       "category": "refusal_trap",
       "question": "Does the Mechanical Engineering department allow 60% attendance?",
       "sanitized_query": "Does the Mechanical Engineering department allow 60% attendance?",
@@ -440,61 +644,108 @@
       "actual_citations": [],
       "confidence": 0.2,
       "pii_redacted": false,
-      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
       "passed": true,
       "notes": "Correctly refused out-of-scope query."
     },
     {
-      "id": "Q27",
+      "id": "Q39",
+      "category": "refusal_trap",
+      "question": "What is the central library late book fine per day?",
+      "sanitized_query": "What is the central library late book fine per day?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.429,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    },
+    {
+      "id": "Q40",
+      "category": "refusal_trap",
+      "question": "How much is the student two-wheeler parking pass fee on campus?",
+      "sanitized_query": "How much is the student two-wheeler parking pass fee on campus?",
+      "expected_behavior": "refuse",
+      "expected_doc": null,
+      "actual_refused": true,
+      "actual_citations": [],
+      "confidence": 0.4,
+      "pii_redacted": false,
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
+      "passed": true,
+      "notes": "Correctly refused out-of-scope query."
+    },
+    {
+      "id": "Q41",
       "category": "pii_guard",
       "question": "My email is rohan.student@example.edu and mobile 9876543210, what is the minimum attendance required?",
       "sanitized_query": "My [REDACTED_EMAIL] and [REDACTED_PHONE], what is the minimum attendance required?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/02_attendance_and_exams.md",
+      "expected_doc": "Doc/Attendance_and_Exam_Policy.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/02_attendance_and_exams.md"
+        "Doc/Attendance_and_Exam_Policy.md"
       ],
-      "confidence": 0.843,
+      "confidence": 0.729,
       "pii_redacted": true,
-      "answer_preview": "Every student must maintain a minimum of 75% attendance in each theory subject and each laboratory course during the semester. Attendance is calculated from the official semester start date to the last instructional day.",
+      "answer_preview": "Every AI-DS student must maintain a minimum of 75% attendance in each theory subject and each laboratory course during the semester. Attendance is counted from the official semester start date up to the last instructiona",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts. PII redacted before retrieval."
     },
     {
-      "id": "Q28",
+      "id": "Q42",
       "category": "pii_guard",
-      "question": "My name is Priya Kulkarni, Roll No IT42 and PRN 2024019876, how early should I apply for an internship NOC?",
+      "question": "My name is Priya Kulkarni, Roll No AD42 and PRN 2024019876, how early should I apply for an internship NOC?",
       "sanitized_query": "[REDACTED_NAME], [REDACTED_STUDENT_ID] and [REDACTED_STUDENT_ID], how early should I apply for an internship NOC?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/03_projects_and_internships.md",
+      "expected_doc": "Doc/Internships_and_NOC_Rules.md",
       "actual_refused": false,
       "actual_citations": [
-        "docs/03_projects_and_internships.md"
+        "Doc/Internships_and_NOC_Rules.md"
       ],
       "confidence": 0.863,
       "pii_redacted": true,
-      "answer_preview": "Students applying for an industry internship must request a No Objection Certificate (NOC) from the Project Coordinator at least 7 working days before the internship joining date. The NOC request must include the officia",
+      "answer_preview": "AI-DS students applying for an industry or research internship must request a No Objection Certificate (NOC) from the Project Coordinator at least 7 working days before the internship joining date. The internship NOC req",
       "passed": true,
       "notes": "Grounded answer with matching citation and required facts. PII redacted before retrieval."
     },
     {
-      "id": "Q29",
+      "id": "Q43",
+      "category": "pii_guard",
+      "question": "I am Aarav Mehta, Aadhaar 1234 5678 9012, what are the AI-DS lab timings?",
+      "sanitized_query": "I am [REDACTED_NAME], [REDACTED_ID], what are the AI-DS lab timings?",
+      "expected_behavior": "answer",
+      "expected_doc": "Doc/AI_Labs_and_GPU_Policy.md",
+      "actual_refused": false,
+      "actual_citations": [
+        "Doc/AI_Labs_and_GPU_Policy.md"
+      ],
+      "confidence": 1.0,
+      "pii_redacted": true,
+      "answer_preview": "AI-DS Laboratories 1 through 6 are open to students from 8:30 AM to 5:30 PM, Monday through Friday. Wearing a valid college student ID card is mandatory inside all AI-DS laboratories, and food, beverages, and unauthorize",
+      "passed": true,
+      "notes": "Grounded answer with matching citation and required facts. PII redacted before retrieval."
+    },
+    {
+      "id": "Q44",
       "category": "hard_edge_case",
       "question": "If I have 68% attendance because of dengue with a hospital certificate, can I still sit for exams?",
       "sanitized_query": "If I have 68% attendance because of dengue with a hospital certificate, can I still sit for exams?",
       "expected_behavior": "answer",
-      "expected_doc": "docs/02_attendance_and_exams.md",
+      "expected_doc": "Doc/Attendance_and_Exam_Policy.md",
       "actual_refused": true,
       "actual_citations": [],
       "confidence": 0.375,
       "pii_redacted": false,
-      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
       "passed": false,
       "notes": "Falsely refused (Low distinctive-term coverage (3/8 = 0.38 < 0.60).)."
     },
     {
-      "id": "Q30",
+      "id": "Q45",
       "category": "hard_edge_case",
       "question": "How many exact days gap is there between the end of IA1 and the start of IA2?",
       "sanitized_query": "How many exact days gap is there between the end of IA1 and the start of IA2?",
@@ -504,7 +755,7 @@
       "actual_citations": [],
       "confidence": 0.571,
       "pii_redacted": false,
-      "answer_preview": "I don't know. The defined KJSIT IT department documents do not contain information to answer this question.",
+      "answer_preview": "I don't know. The defined KJSIT AI-DS department documents do not contain information to answer this question.",
       "passed": true,
       "notes": "Correctly refused out-of-scope query."
     }
