@@ -2,9 +2,9 @@
 
 An offline Campus FAQ assistant for the Department of Artificial Intelligence and Data Science (AI-DS) at K. J. Somaiya Institute of Technology (KJSIT), Sion.
 
-- **Live Assistant:** https://usmanssait.github.io/
-- **Projects & Live 70-Question Eval:** https://usmanssait.github.io/projects.html
-- **About:** https://usmanssait.github.io/about.html
+- **Live Assistant:** https://usmanssait.github.io/veridesk/
+- **Projects & Live 70-Question Eval:** https://usmanssait.github.io/veridesk/projects.html
+- **About:** https://usmanssait.github.io/
 
 ---
 
@@ -35,7 +35,7 @@ See [`Doc/_RULES_FOR_ADDING_DATA.md`](Doc/_RULES_FOR_ADDING_DATA.md) for how to 
 
 ## How It Works
 
-VeriDesk runs completely offline using only the Python standard library — no paid APIs, no external packages, and no internet connection needed. The live website at https://usmanssait.github.io/ runs the same engine in plain JavaScript (`engine.js`) directly inside the browser.
+VeriDesk runs completely offline using only the Python standard library — no paid APIs, no external packages, and no internet connection needed. The live website at https://usmanssait.github.io/veridesk/ runs the same engine in plain JavaScript (`engine.js`) directly inside the browser.
 
 ```text
 Student Question
